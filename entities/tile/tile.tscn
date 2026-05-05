@@ -10,8 +10,8 @@ size = Vector2(248, 240)
 scale = Vector2(0.1, 0.1)
 script = ExtResource("1_pw5lg")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1479725602]
+[node name="TileSprite" type="Sprite2D" parent="." unique_id=1479725602]
 texture = ExtResource("1_7vwsq")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=417786311]
+[node name="TileCollision" type="CollisionShape2D" parent="." unique_id=417786311]
 shape = SubResource("RectangleShape2D_t4jpu")

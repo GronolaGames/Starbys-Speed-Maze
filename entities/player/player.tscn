@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://trdoy4akkvil"]
+
+[ext_resource type="Texture2D" uid="uid://828unvibap17" path="res://assets/starby.png" id="1_symyc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_abrql"]
+
+[node name="Player" type="Area2D" unique_id=42957711]
+
+[node name="PlayerSprite" type="Sprite2D" parent="." unique_id=669030192]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_symyc")
+
+[node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=2077893446]
+shape = SubResource("RectangleShape2D_abrql")

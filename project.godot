@@ -11,12 +11,14 @@ config_version=5
 [application]
 
 config/name="One Minute"
+run/main_scene="uid://c2ncn5nda02ys"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://assets/icon.svg"
 
 [display]
 
 window/stretch/mode="canvas_items"
+window/stretch/aspect="ignore"
 
 [physics]
 
