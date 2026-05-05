@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c2ncn5nda02ys"]
+
+[ext_resource type="PackedScene" uid="uid://dypo7e4amohgi" path="res://entities/tile/tile.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://c6gp8rty7gost" path="res://game.gd" id="1_e2o6t"]
+
+[node name="Game" type="Node2D" unique_id=1578149809]
+script = ExtResource("1_e2o6t")
+
+[node name="Tiles" type="Node2D" parent="." unique_id=1323235750]
+
+[node name="Tile" parent="Tiles" unique_id=410204673 instance=ExtResource("1_80nbo")]
+position = Vector2(332.99997, 172.99998)
+
+[node name="Tile2" parent="Tiles" unique_id=1293158065 instance=ExtResource("1_80nbo")]
+position = Vector2(393, 173)
+
+[node name="Tile3" parent="Tiles" unique_id=2136071616 instance=ExtResource("1_80nbo")]
+position = Vector2(453, 173)
+
+[node name="Tile4" parent="Tiles" unique_id=1997493837 instance=ExtResource("1_80nbo")]
+position = Vector2(333, 233)
+
+[node name="Tile5" parent="Tiles" unique_id=1851695749 instance=ExtResource("1_80nbo")]
+position = Vector2(393, 233)
+
+[node name="Tile6" parent="Tiles" unique_id=599623271 instance=ExtResource("1_80nbo")]
+position = Vector2(453, 233)
+
+[node name="Tile7" parent="Tiles" unique_id=736956619 instance=ExtResource("1_80nbo")]
+position = Vector2(333, 293)
+
+[node name="Tile8" parent="Tiles" unique_id=418681980 instance=ExtResource("1_80nbo")]
+position = Vector2(393, 293)
+
+[node name="Tile9" parent="Tiles" unique_id=881627014 instance=ExtResource("1_80nbo")]
+position = Vector2(453, 293)
+
+[node name="Entities" type="Node2D" parent="." unique_id=1975246617]
+
+[node name="Player" type="Area2D" parent="Entities" unique_id=178382302]
