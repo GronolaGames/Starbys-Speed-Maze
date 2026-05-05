@@ -1,17 +1,18 @@
 [gd_scene format=3 uid="uid://dypo7e4amohgi"]
 
-[ext_resource type="Texture2D" uid="uid://6lpu4wuk1s3j" path="res://assets/tile_placeholder.png" id="1_7vwsq"]
 [ext_resource type="Script" uid="uid://dafdck1tgvtbw" path="res://entities/tile/tile.gd" id="1_pw5lg"]
+[ext_resource type="Texture2D" uid="uid://c7gyr2re1ir1v" path="res://assets/tile_white.png" id="2_pw5lg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t4jpu"]
 size = Vector2(248, 240)
 
 [node name="Tile" type="Area2D" unique_id=410204673]
-scale = Vector2(0.1, 0.1)
+scale = Vector2(0.5, 0.5)
 script = ExtResource("1_pw5lg")
 
 [node name="TileSprite" type="Sprite2D" parent="." unique_id=1479725602]
-texture = ExtResource("1_7vwsq")
+texture = ExtResource("2_pw5lg")
 
 [node name="TileCollision" type="CollisionShape2D" parent="." unique_id=417786311]
+scale = Vector2(0.25, 0.25)
 shape = SubResource("RectangleShape2D_t4jpu")

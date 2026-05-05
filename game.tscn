@@ -1,55 +1,41 @@
 [gd_scene format=3 uid="uid://c2ncn5nda02ys"]
 
-[ext_resource type="PackedScene" uid="uid://dypo7e4amohgi" path="res://entities/tile/tile.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://c6gp8rty7gost" path="res://game.gd" id="1_e2o6t"]
-[ext_resource type="Script" uid="uid://gd0ct64dr58w" path="res://level.gd" id="2_fc0e3"]
-[ext_resource type="PackedScene" uid="uid://trdoy4akkvil" path="res://entities/player/player.tscn" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://chiyo88cpc6de" path="res://levels/test_level.tscn" id="2_e2o6t"]
 
 [node name="Game" type="Node2D" unique_id=1578149809]
 script = ExtResource("1_e2o6t")
 
-[node name="Level" type="Node2D" parent="." unique_id=410288942]
-script = ExtResource("2_fc0e3")
-board_area = Vector2i(3, 3)
+[node name="Level" parent="." unique_id=1585413539 instance=ExtResource("2_e2o6t")]
 
-[node name="Tiles" type="Node2D" parent="Level" unique_id=1323235750]
+[node name="Tile" parent="Level/Tiles" parent_id_path=PackedInt32Array(1585413539, 732021165) index="0" unique_id=410204673]
+position = Vector2(406, 219)
+type = 2
 
-[node name="Tile" parent="Level/Tiles" unique_id=410204673 instance=ExtResource("1_80nbo")]
-position = Vector2(487, 252)
+[node name="Tile2" parent="Level/Tiles" parent_id_path=PackedInt32Array(1585413539, 732021165) index="1" unique_id=1097186824]
+position = Vector2(470, 219)
+type = 1
 
-[node name="Tile2" parent="Level/Tiles" unique_id=1293158065 instance=ExtResource("1_80nbo")]
-position = Vector2(547, 252)
-coords = Vector2i(1, 0)
+[node name="Tile3" parent="Level/Tiles" parent_id_path=PackedInt32Array(1585413539, 732021165) index="2" unique_id=1737076311]
+position = Vector2(534, 219)
 
-[node name="Tile3" parent="Level/Tiles" unique_id=2136071616 instance=ExtResource("1_80nbo")]
-position = Vector2(607, 252)
-coords = Vector2i(2, 0)
+[node name="Tile4" parent="Level/Tiles" parent_id_path=PackedInt32Array(1585413539, 732021165) index="3" unique_id=1481862145]
+position = Vector2(406, 283)
 
-[node name="Tile4" parent="Level/Tiles" unique_id=1997493837 instance=ExtResource("1_80nbo")]
-position = Vector2(487, 312)
-coords = Vector2i(0, 1)
+[node name="Tile5" parent="Level/Tiles" parent_id_path=PackedInt32Array(1585413539, 732021165) index="4" unique_id=2121699383]
+position = Vector2(470, 283)
+type = 1
 
-[node name="Tile5" parent="Level/Tiles" unique_id=1851695749 instance=ExtResource("1_80nbo")]
-position = Vector2(547, 312)
-coords = Vector2i(1, 1)
+[node name="Tile6" parent="Level/Tiles" parent_id_path=PackedInt32Array(1585413539, 732021165) index="5" unique_id=1121259825]
+position = Vector2(534, 283)
 
-[node name="Tile6" parent="Level/Tiles" unique_id=599623271 instance=ExtResource("1_80nbo")]
-position = Vector2(607, 312)
-coords = Vector2i(2, 1)
+[node name="Tile7" parent="Level/Tiles" parent_id_path=PackedInt32Array(1585413539, 732021165) index="6" unique_id=1588625869]
+position = Vector2(406, 347)
 
-[node name="Tile7" parent="Level/Tiles" unique_id=736956619 instance=ExtResource("1_80nbo")]
-position = Vector2(487, 372)
-coords = Vector2i(0, 2)
+[node name="Tile8" parent="Level/Tiles" parent_id_path=PackedInt32Array(1585413539, 732021165) index="7" unique_id=1466432266]
+position = Vector2(470, 347)
 
-[node name="Tile8" parent="Level/Tiles" unique_id=418681980 instance=ExtResource("1_80nbo")]
-position = Vector2(547, 372)
-coords = Vector2i(1, 2)
+[node name="Tile9" parent="Level/Tiles" parent_id_path=PackedInt32Array(1585413539, 732021165) index="8" unique_id=318681990]
+position = Vector2(534, 347)
 
-[node name="Tile9" parent="Level/Tiles" unique_id=881627014 instance=ExtResource("1_80nbo")]
-position = Vector2(607, 372)
-coords = Vector2i(2, 2)
-tile_type = 1
-
-[node name="Entities" type="Node2D" parent="Level" unique_id=1975246617]
-
-[node name="Player" parent="Level/Entities" unique_id=42957711 instance=ExtResource("3_feb5d")]
+[editable path="Level"]

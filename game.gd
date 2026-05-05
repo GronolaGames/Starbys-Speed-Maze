@@ -8,10 +8,10 @@ extends Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for tile in tiles:
-		if tile.tile_type == tile.Types.START:
+		tile.sprite.texture = tile.textures[tile.type]
+		if tile.type == tile.Types.START:
 			player.global_position = tile.global_position
 			player.coords = tile.coords
-			break
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -42,7 +42,7 @@ func move_player(direction: Vector2i) -> bool:
 		return false
 	
 	for selected_tile in tiles:
-		if selected_tile.coords == player.coords:
+		if selected_tile.coords == player.coords && selected_tile.type != selected_tile.Types.WALL:
 			player.global_position = selected_tile.global_position
 			tile_found = true
 			break
