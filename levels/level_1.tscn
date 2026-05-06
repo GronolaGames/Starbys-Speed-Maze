@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://d37ii0ug845jn"]
+
+[ext_resource type="Script" uid="uid://c6gp8rty7gost" path="res://game.gd" id="1_bt44k"]
+[ext_resource type="PackedScene" uid="uid://dypo7e4amohgi" path="res://entities/tile/tile.tscn" id="1_jirdo"]
+[ext_resource type="PackedScene" uid="uid://trdoy4akkvil" path="res://entities/player/player.tscn" id="2_bt44k"]
+
+[node name="Level1" type="Node2D" unique_id=1748871740]
+script = ExtResource("1_bt44k")
+next_level = ExtResource("2_kx6l7")
+board_area = Vector2i(5, 1)
+
+[node name="Tiles" type="Node2D" parent="." unique_id=1682204967]
+
+[node name="Tile" parent="Tiles" unique_id=410204673 instance=ExtResource("1_jirdo")]
+position = Vector2(296, 298)
+initial_type = 2
+
+[node name="Tile2" parent="Tiles" unique_id=658288876 instance=ExtResource("1_jirdo")]
+position = Vector2(360, 298)
+coords = Vector2i(1, 0)
+
+[node name="Tile3" parent="Tiles" unique_id=133513096 instance=ExtResource("1_jirdo")]
+position = Vector2(424, 298)
+coords = Vector2i(2, 0)
+
+[node name="Tile4" parent="Tiles" unique_id=227645837 instance=ExtResource("1_jirdo")]
+position = Vector2(488, 298)
+coords = Vector2i(3, 0)
+
+[node name="Tile5" parent="Tiles" unique_id=1368608771 instance=ExtResource("1_jirdo")]
+position = Vector2(552, 298)
+coords = Vector2i(4, 0)
+initial_type = 5
+
+[node name="Entities" type="Node2D" parent="." unique_id=1515024301]
+
+[node name="Player" parent="Entities" unique_id=42957711 instance=ExtResource("2_bt44k")]

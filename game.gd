@@ -1,8 +1,10 @@
 extends Node2D
 
-@onready var level : Node2D = $Level
-@onready var player : Area2D = $Level/Entities/Player
-@onready var tiles : Array = $Level/Tiles.get_children()
+@onready var player : Area2D = $Entities/Player
+@onready var tiles : Array = $Tiles.get_children()
+
+@export var next_level : PackedScene
+@export var board_area : Vector2i
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -33,7 +35,7 @@ func move_player(direction: Vector2i) -> void:
 	var tile_found : bool = false
 	
 	player.coords += direction
-	if player.coords > level.board_area || player.coords < Vector2i.ZERO:
+	if player.coords > board_area || player.coords < Vector2i.ZERO:
 		player.coords -= direction
 	
 	for selected_tile in tiles:
@@ -41,21 +43,20 @@ func move_player(direction: Vector2i) -> void:
 			player.global_position = selected_tile.global_position
 			tile_found = true
 			if selected_tile.curr_type == selected_tile.Types.SPIKE:
-				kill_player()
+				reset_player()
 			elif selected_tile.curr_type == selected_tile.Types.BUTTON:
 				selected_tile.curr_type = selected_tile.Types.PATH
 				disable_spikes(selected_tile.button_id)
 				update_tile_sprites()
 			elif selected_tile.curr_type == selected_tile.Types.END:
-				print("Starby's rampage grows stronger.")
+				change_level()
 			break
 	
 	if !tile_found:
 		player.coords -= direction
 
 # Resets the player's position to the start of the current level.
-func kill_player() -> void:
-	print("Kill the player!")
+func reset_player() -> void:
 	for tile in tiles:
 		tile.curr_type = tile.initial_type
 		if tile.curr_type == tile.Types.START:
@@ -74,3 +75,7 @@ func disable_spikes(button_id: int) -> void:
 			tile.curr_type = tile.Types.PATH
 			update_tile_sprites()
 			break
+
+func change_level() -> void:
+	get_tree().change_scene_to_packed(next_level)
+	reset_player()
