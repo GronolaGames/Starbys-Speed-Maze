@@ -4,12 +4,12 @@ extends Node2D
 @onready var player : Area2D = $Level/Entities/Player
 @onready var tiles : Array = $Level/Tiles.get_children()
 
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for tile in tiles:
-		tile.sprite.texture = tile.textures[tile.type]
-		if tile.type == tile.Types.START:
+		tile.curr_type = tile.initial_type
+		tile.sprite.texture = tile.textures[tile.curr_type]
+		if tile.curr_type == tile.Types.START:
 			player.global_position = tile.global_position
 			player.coords = tile.coords
 
@@ -26,29 +26,51 @@ func _process(_delta: float) -> void:
 		direction.y += 1
 	
 	if direction != Vector2i.ZERO:
-		if move_player(direction):
-			pass
-		else:
-			print("Invalid move area!")
+		move_player(direction)
 
-# Attempts to move the player in their desired direction. Returns true if the
-# movement was a success, and false if it wasn't.
-func move_player(direction: Vector2i) -> bool:
+# Attempts to move the player in their desired direction.
+func move_player(direction: Vector2i) -> void:
 	var tile_found : bool = false
 	
 	player.coords += direction
 	if player.coords > level.board_area || player.coords < Vector2i.ZERO:
 		player.coords -= direction
-		return false
 	
 	for selected_tile in tiles:
-		if selected_tile.coords == player.coords && selected_tile.type != selected_tile.Types.WALL:
+		if selected_tile.coords == player.coords && selected_tile.curr_type != selected_tile.Types.WALL:
 			player.global_position = selected_tile.global_position
 			tile_found = true
+			if selected_tile.curr_type == selected_tile.Types.SPIKE:
+				kill_player()
+			elif selected_tile.curr_type == selected_tile.Types.BUTTON:
+				selected_tile.curr_type = selected_tile.Types.PATH
+				disable_spikes(selected_tile.button_id)
+				update_tile_sprites()
+			elif selected_tile.curr_type == selected_tile.Types.END:
+				print("Starby's rampage grows stronger.")
 			break
 	
 	if !tile_found:
 		player.coords -= direction
-		return false
-	
-	return true
+
+# Resets the player's position to the start of the current level.
+func kill_player() -> void:
+	print("Kill the player!")
+	for tile in tiles:
+		tile.curr_type = tile.initial_type
+		if tile.curr_type == tile.Types.START:
+			player.global_position = tile.global_position
+			player.coords = tile.coords
+	update_tile_sprites()
+
+# Updates tile sprites in the event of a type change.
+func update_tile_sprites() -> void:
+	for tile in tiles:
+		tile.sprite.texture = tile.textures[tile.curr_type]
+
+func disable_spikes(button_id: int) -> void:
+	for tile in tiles:
+		if tile.spike_id == button_id:
+			tile.curr_type = tile.Types.PATH
+			update_tile_sprites()
+			break
