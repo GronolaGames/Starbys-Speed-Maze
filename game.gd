@@ -1,8 +1,14 @@
 extends Node2D
 
 @onready var level : Node2D = $Level
-@onready var player : Area2D = $Level/Entities/Player
-@onready var tiles : Array = $Level/Tiles.get_children()
+@onready var player : Area2D = level.player
+@onready var tiles : Array = level.tiles
+
+var curr_level : int = 0
+var levels = [
+	load("res://levels/test_level.tscn"),
+	load("res://levels/level1.tscn")
+]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -47,7 +53,10 @@ func move_player(direction: Vector2i) -> void:
 				disable_spikes(selected_tile.button_id)
 				update_tile_sprites()
 			elif selected_tile.curr_type == selected_tile.Types.END:
-				print("Starby's rampage grows stronger.")
+				curr_level += 1
+				if curr_level == levels.size():
+					curr_level = 0
+				change_level()
 			break
 	
 	if !tile_found:
@@ -74,3 +83,17 @@ func disable_spikes(button_id: int) -> void:
 			tile.curr_type = tile.Types.PATH
 			update_tile_sprites()
 			break
+
+func change_level():
+	var next_level = levels[curr_level].instantiate()
+	remove_child(level)
+	level.queue_free()
+	add_child(next_level)
+	level = next_level
+	player = level.player
+	tiles = level.tiles
+	for tile in tiles:
+		tile.curr_type = tile.initial_type
+		if tile.curr_type == tile.Types.START:
+			player.global_position = tile.global_position
+	update_tile_sprites()
