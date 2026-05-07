@@ -36,3 +36,6 @@ position = Vector2(470, 347)
 position = Vector2(534, 347)
 
 [editable path="Level"]
+[editable path="Level/Tiles/Tile"]
+[editable path="Level/Tiles/Tile2"]
+[editable path="Level/Tiles/Tile9"]

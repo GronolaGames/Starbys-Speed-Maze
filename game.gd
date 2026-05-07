@@ -3,6 +3,7 @@ extends Node2D
 @onready var level : Node2D = $Level
 @onready var player : Area2D = level.player
 @onready var tiles : Array = level.tiles
+@onready var bees : Array = level.bees
 
 var curr_level : int = 0
 var levels = [
@@ -18,6 +19,12 @@ func _ready() -> void:
 		if tile.curr_type == tile.Types.START:
 			player.global_position = tile.global_position
 			player.coords = tile.coords
+		
+		for bee in bees:
+			if bee.coords == tile.coords:
+				bee.global_position = tile.global_position
+			if bee.facing == bee.directions.LEFT:
+				bee.sprite.flip_h = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -33,6 +40,17 @@ func _process(_delta: float) -> void:
 	
 	if direction != Vector2i.ZERO:
 		move_player(direction)
+		for bee in bees:
+			match bee.facing:
+				bee.directions.LEFT:
+					move_bee(Vector2i(-1, 0), bee)
+				bee.directions.RIGHT:
+					move_bee(Vector2i(1, 0), bee)
+				bee.directions.UP:
+					move_bee(Vector2i(0, -1), bee)
+				bee.directions.DOWN:
+					move_bee(Vector2i(0, 1), bee)
+			print(bee.coords)
 
 # Attempts to move the player in their desired direction.
 func move_player(direction: Vector2i) -> void:
@@ -77,6 +95,7 @@ func update_tile_sprites() -> void:
 	for tile in tiles:
 		tile.sprite.texture = tile.textures[tile.curr_type]
 
+# Disables a set of spikes when a button is pressed.
 func disable_spikes(button_id: int) -> void:
 	for tile in tiles:
 		if tile.spike_id == button_id:
@@ -84,7 +103,8 @@ func disable_spikes(button_id: int) -> void:
 			update_tile_sprites()
 			break
 
-func change_level():
+# Changes the scene to the next level.
+func change_level() -> void:
 	var next_level = levels[curr_level].instantiate()
 	remove_child(level)
 	level.queue_free()
@@ -97,3 +117,41 @@ func change_level():
 		if tile.curr_type == tile.Types.START:
 			player.global_position = tile.global_position
 	update_tile_sprites()
+
+# Moves the bee's position based on its direction.
+func move_bee(direction : Vector2i, bee : Area2D) -> void:
+	var tile_found : bool = false
+	var wall_hit : bool = false
+	
+	bee.coords += direction
+	if bee.coords > level.board_area || bee.coords < Vector2i.ZERO:
+		bee.coords -= direction
+		wall_hit = true
+	
+	if wall_hit:
+		match bee.facing:
+			bee.directions.LEFT:
+				bee.facing = bee.directions.RIGHT
+				bee.sprite.flip_h = false
+				direction = Vector2i(1, 0)
+			bee.directions.RIGHT:
+				bee.facing = bee.directions.LEFT
+				bee.sprite.flip_h = true
+				direction = Vector2i(-1, 0)
+			bee.directions.UP:
+				bee.facing = bee.directions.DOWN
+				direction = Vector2i(0, 1)
+			bee.directions.DOWN:
+				bee.facing = bee.directions.UP
+				direction = Vector2i(0, -1)
+		bee.coords += direction
+	
+	for tile in tiles:
+		if bee.coords == tile.coords:
+			tile_found = true
+			bee.global_position = tile.global_position
+	
+	if !tile_found:
+		bee.coords -= direction
+	
+	

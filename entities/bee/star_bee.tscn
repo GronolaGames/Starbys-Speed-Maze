@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cw2d51knik7hx"]
+
+[ext_resource type="Script" uid="uid://sxuejwx0nbx6" path="res://entities/bee/bee.gd" id="1_axepe"]
+[ext_resource type="Texture2D" uid="uid://b0uaevshfar8i" path="res://assets/star_bee.png" id="1_u8idl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_axepe"]
+
+[node name="StarBee" type="Area2D" unique_id=657725898 groups=["Bee"]]
+script = ExtResource("1_axepe")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1464504148]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_u8idl")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=207923482]
+shape = SubResource("RectangleShape2D_axepe")
