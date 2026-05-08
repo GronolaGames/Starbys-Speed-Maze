@@ -5,6 +5,7 @@ extends Node2D
 @onready var tiles : Array = level.tiles
 @onready var bees : Array = level.bees
 
+var player_moved : bool
 var curr_level : int = 0
 var levels = [
 	load("res://levels/test_level.tscn"),
@@ -21,6 +22,8 @@ func _ready() -> void:
 			player.coords = tile.coords
 		
 		for bee in bees:
+			bee.coords = bee.initial_coords
+			bee.facing = bee.initial_facing
 			if bee.coords == tile.coords:
 				bee.global_position = tile.global_position
 			if bee.facing == bee.directions.LEFT:
@@ -29,6 +32,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	var direction = Vector2i.ZERO
+	player_moved = false
 	if Input.is_action_just_pressed("move_left"):
 		direction.x -= 1
 	elif Input.is_action_just_pressed("move_right"):
@@ -40,37 +44,34 @@ func _process(_delta: float) -> void:
 	
 	if direction != Vector2i.ZERO:
 		move_player(direction)
-		for bee in bees:
-			match bee.facing:
-				bee.directions.LEFT:
-					move_bee(Vector2i(-1, 0), bee)
-				bee.directions.RIGHT:
-					move_bee(Vector2i(1, 0), bee)
-				bee.directions.UP:
-					move_bee(Vector2i(0, -1), bee)
-				bee.directions.DOWN:
-					move_bee(Vector2i(0, 1), bee)
-			print(bee.coords)
+		if player_moved:
+			for bee in bees:
+				print(bee.initial_coords)
+				move_bee(bee)
 
 # Attempts to move the player in their desired direction.
 func move_player(direction: Vector2i) -> void:
 	var tile_found : bool = false
+	player_moved = true
 	
 	player.coords += direction
-	if player.coords > level.board_area || player.coords < Vector2i.ZERO:
+	if player.coords.x >= level.board_area.x || player.coords.y >= level.board_area.y || player.coords < Vector2i.ZERO:
 		player.coords -= direction
+		player_moved = false
 	
 	for selected_tile in tiles:
 		if selected_tile.coords == player.coords && selected_tile.curr_type != selected_tile.Types.WALL:
 			player.global_position = selected_tile.global_position
 			tile_found = true
 			if selected_tile.curr_type == selected_tile.Types.SPIKE:
+				player_moved = false
 				kill_player()
 			elif selected_tile.curr_type == selected_tile.Types.BUTTON:
 				selected_tile.curr_type = selected_tile.Types.PATH
 				disable_spikes(selected_tile.button_id)
 				update_tile_sprites()
 			elif selected_tile.curr_type == selected_tile.Types.END:
+				player_moved = false
 				curr_level += 1
 				if curr_level == levels.size():
 					curr_level = 0
@@ -79,6 +80,7 @@ func move_player(direction: Vector2i) -> void:
 	
 	if !tile_found:
 		player.coords -= direction
+		player_moved = false
 
 # Resets the player's position to the start of the current level.
 func kill_player() -> void:
@@ -112,46 +114,51 @@ func change_level() -> void:
 	level = next_level
 	player = level.player
 	tiles = level.tiles
+	bees = level.bees
 	for tile in tiles:
 		tile.curr_type = tile.initial_type
 		if tile.curr_type == tile.Types.START:
 			player.global_position = tile.global_position
+	
+	for bee in bees:
+		bee.coords = bee.initial_coords
+		bee.facing = bee.initial_facing
 	update_tile_sprites()
 
 # Moves the bee's position based on its direction.
-func move_bee(direction : Vector2i, bee : Area2D) -> void:
-	var tile_found : bool = false
-	var wall_hit : bool = false
-	
-	bee.coords += direction
-	if bee.coords > level.board_area || bee.coords < Vector2i.ZERO:
-		bee.coords -= direction
-		wall_hit = true
-	
-	if wall_hit:
+func move_bee(bee : Area2D) -> void:
+	var direction : Vector2i
+	match bee.facing:
+		bee.directions.LEFT:
+			direction = Vector2i(-1, 0)
+		bee.directions.RIGHT:
+			direction = Vector2i(1, 0)
+		bee.directions.UP:
+			direction = Vector2i(0, -1)
+		bee.directions.DOWN:
+			direction = Vector2i(0, 1)
+			
+	print(bee.coords + direction)
+	if bee.coords.x + direction.x >= level.board_area.x || bee.coords.y + direction.y >= level.board_area.y || bee.coords + direction < Vector2i.ZERO:
+		direction *= -1
 		match bee.facing:
 			bee.directions.LEFT:
 				bee.facing = bee.directions.RIGHT
 				bee.sprite.flip_h = false
-				direction = Vector2i(1, 0)
 			bee.directions.RIGHT:
 				bee.facing = bee.directions.LEFT
 				bee.sprite.flip_h = true
-				direction = Vector2i(-1, 0)
 			bee.directions.UP:
 				bee.facing = bee.directions.DOWN
-				direction = Vector2i(0, 1)
 			bee.directions.DOWN:
 				bee.facing = bee.directions.UP
-				direction = Vector2i(0, -1)
-		bee.coords += direction
+		print(bee.facing)
+	
+	bee.coords += direction
 	
 	for tile in tiles:
 		if bee.coords == tile.coords:
-			tile_found = true
 			bee.global_position = tile.global_position
+			break
 	
-	if !tile_found:
-		bee.coords -= direction
-	
-	
+	print(bee.coords)

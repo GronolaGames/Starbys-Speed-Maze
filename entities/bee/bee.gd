@@ -1,10 +1,11 @@
 extends Area2D
 
-enum types { HORIZONTAL, VERTICAL }
 enum directions { LEFT, RIGHT, UP, DOWN }
 
 @onready var sprite = $Sprite
 
-@export var coords : Vector2i
-@export var type = types.HORIZONTAL
-@export var facing = directions.RIGHT
+@export var initial_coords : Vector2i
+@export var initial_facing = directions.RIGHT
+
+var coords : Vector2i
+var facing : int

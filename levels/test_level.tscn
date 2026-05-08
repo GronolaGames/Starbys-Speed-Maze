@@ -23,10 +23,13 @@ texture = ExtResource("3_e7anx")
 [node name="Tile2" parent="Tiles" unique_id=1097186824 instance=ExtResource("2_w7r7j")]
 position = Vector2(547, 252)
 coords = Vector2i(1, 0)
+initial_type = 1
 
 [node name="Tile3" parent="Tiles" unique_id=1737076311 instance=ExtResource("2_w7r7j")]
 position = Vector2(607, 252)
 coords = Vector2i(2, 0)
+initial_type = 3
+spike_id = 1
 
 [node name="Tile4" parent="Tiles" unique_id=1481862145 instance=ExtResource("2_w7r7j")]
 position = Vector2(487, 312)
@@ -43,6 +46,8 @@ coords = Vector2i(2, 1)
 [node name="Tile7" parent="Tiles" unique_id=1588625869 instance=ExtResource("2_w7r7j")]
 position = Vector2(487, 372)
 coords = Vector2i(0, 2)
+initial_type = 4
+button_id = 1
 
 [node name="Tile8" parent="Tiles" unique_id=1466432266 instance=ExtResource("2_w7r7j")]
 position = Vector2(547, 372)
@@ -62,8 +67,8 @@ texture = ExtResource("5_ur00s")
 position = Vector2(487, 252)
 
 [node name="StarBee" parent="Entities" unique_id=657725898 instance=ExtResource("7_ur00s")]
-position = Vector2(339, 238)
-coords = Vector2i(0, 1)
+position = Vector2(547, 312)
+initial_coords = Vector2i(1, 1)
 
 [editable path="Tiles/Tile"]
 [editable path="Tiles/Tile2"]
