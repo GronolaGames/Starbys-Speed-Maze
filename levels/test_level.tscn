@@ -15,7 +15,6 @@ board_area = Vector2i(3, 3)
 
 [node name="Tile" parent="Tiles" unique_id=410204673 instance=ExtResource("2_w7r7j")]
 position = Vector2(487, 252)
-initial_type = 2
 
 [node name="TileSprite" parent="Tiles/Tile" index="0" unique_id=1479725602]
 texture = ExtResource("3_e7anx")
@@ -34,6 +33,7 @@ spike_id = 1
 [node name="Tile4" parent="Tiles" unique_id=1481862145 instance=ExtResource("2_w7r7j")]
 position = Vector2(487, 312)
 coords = Vector2i(0, 1)
+initial_type = 2
 
 [node name="Tile5" parent="Tiles" unique_id=2121699383 instance=ExtResource("2_w7r7j")]
 position = Vector2(547, 312)
@@ -64,7 +64,7 @@ texture = ExtResource("5_ur00s")
 [node name="Entities" type="Node2D" parent="." unique_id=939217098]
 
 [node name="Player" parent="Entities" unique_id=42957711 instance=ExtResource("3_o6mel")]
-position = Vector2(487, 252)
+position = Vector2(487, 312)
 
 [node name="StarBee" parent="Entities" unique_id=657725898 instance=ExtResource("7_ur00s")]
 position = Vector2(547, 312)

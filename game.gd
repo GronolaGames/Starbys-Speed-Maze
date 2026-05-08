@@ -6,6 +6,7 @@ extends Node2D
 @onready var bees : Array = level.bees
 
 var player_moved : bool
+var can_move : bool = true
 var curr_level : int = 0
 var levels = [
 	load("res://levels/test_level.tscn"),
@@ -33,14 +34,15 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var direction = Vector2i.ZERO
 	player_moved = false
-	if Input.is_action_just_pressed("move_left"):
-		direction.x -= 1
-	elif Input.is_action_just_pressed("move_right"):
-		direction.x += 1
-	elif Input.is_action_just_pressed("move_up"):
-		direction.y -= 1
-	elif Input.is_action_just_pressed("move_down"):
-		direction.y += 1
+	if can_move:
+		if Input.is_action_just_pressed("move_left"):
+			direction.x -= 1
+		elif Input.is_action_just_pressed("move_right"):
+			direction.x += 1
+		elif Input.is_action_just_pressed("move_up"):
+			direction.y -= 1
+		elif Input.is_action_just_pressed("move_down"):
+			direction.y += 1
 	
 	if direction != Vector2i.ZERO:
 		move_player(direction)
@@ -87,6 +89,9 @@ func move_player(direction: Vector2i) -> void:
 # Resets the player's position to the start of the current level.
 func kill_player() -> void:
 	player_moved = false
+	can_move = false
+	player.animation_player.play("hurt")
+	await player.animation_player.animation_finished
 	for tile in tiles:
 		tile.curr_type = tile.initial_type
 		if tile.curr_type == tile.Types.START:
@@ -105,6 +110,7 @@ func kill_player() -> void:
 		else:
 			bee.sprite.flip_h = false
 	update_tile_sprites()
+	can_move = true
 
 # Updates tile sprites in the event of a type change.
 func update_tile_sprites() -> void:

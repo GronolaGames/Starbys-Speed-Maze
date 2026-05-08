@@ -38,9 +38,6 @@ position = Vector2(534, 347)
 [node name="Player" parent="Level/Entities" parent_id_path=PackedInt32Array(1585413539, 939217098) index="0" unique_id=42957711]
 position = Vector2(714, 191)
 
-[node name="StarBee" parent="Level/Entities" parent_id_path=PackedInt32Array(1585413539, 939217098) index="1" unique_id=657725898]
-position = Vector2(665, 284)
-
 [editable path="Level"]
 [editable path="Level/Tiles/Tile"]
 [editable path="Level/Tiles/Tile2"]
