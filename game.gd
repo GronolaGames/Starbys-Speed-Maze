@@ -44,10 +44,12 @@ func _process(_delta: float) -> void:
 	
 	if direction != Vector2i.ZERO:
 		move_player(direction)
+		check_bee_collision()
 		if player_moved:
 			for bee in bees:
 				print(bee.initial_coords)
 				move_bee(bee)
+			check_bee_collision()
 
 # Attempts to move the player in their desired direction.
 func move_player(direction: Vector2i) -> void:
@@ -84,12 +86,24 @@ func move_player(direction: Vector2i) -> void:
 
 # Resets the player's position to the start of the current level.
 func kill_player() -> void:
-	print("Kill the player!")
+	player_moved = false
 	for tile in tiles:
 		tile.curr_type = tile.initial_type
 		if tile.curr_type == tile.Types.START:
 			player.global_position = tile.global_position
 			player.coords = tile.coords
+	
+	for bee in bees:
+		bee.coords = bee.initial_coords
+		bee.facing = bee.initial_facing
+		for tile in tiles:
+			if bee.coords == tile.coords:
+				bee.global_position = tile.global_position
+				break 
+		if bee.facing == bee.directions.LEFT:
+			bee.sprite.flip_h = true
+		else:
+			bee.sprite.flip_h = false
 	update_tile_sprites()
 
 # Updates tile sprites in the event of a type change.
@@ -162,3 +176,8 @@ func move_bee(bee : Area2D) -> void:
 			break
 	
 	print(bee.coords)
+
+func check_bee_collision() -> void:
+	for bee in bees:
+		if player.coords == bee.coords:
+			kill_player()
