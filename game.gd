@@ -121,10 +121,9 @@ func update_tile_sprites() -> void:
 # Disables a set of spikes when a button is pressed.
 func disable_spikes(button_id: int) -> void:
 	for tile in tiles:
-		if tile.spike_id == button_id:
+		if tile.button_id == button_id:
 			tile.curr_type = tile.Types.PATH
 			update_tile_sprites()
-			break
 
 # Changes the scene to the next level.
 func change_level() -> void:

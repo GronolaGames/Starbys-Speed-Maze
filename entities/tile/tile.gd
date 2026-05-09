@@ -4,9 +4,8 @@ extends Area2D
 enum Types { PATH, WALL, START, SPIKE, BUTTON, END }
 
 @export var coords = Vector2i(0, 0)
-@export var initial_type : int = Types.PATH
+@export var initial_type : Types
 @export var button_id : int
-@export var spike_id : int
 
 @onready var sprite = $TileSprite
 

@@ -16,7 +16,6 @@ position = Vector2(470, 219)
 
 [node name="Tile3" parent="Level/Tiles" parent_id_path=PackedInt32Array(1585413539, 732021165) index="2" unique_id=1737076311]
 position = Vector2(534, 219)
-spike_id = 1
 
 [node name="Tile4" parent="Level/Tiles" parent_id_path=PackedInt32Array(1585413539, 732021165) index="3" unique_id=1481862145]
 position = Vector2(406, 283)
@@ -29,8 +28,6 @@ position = Vector2(534, 283)
 
 [node name="Tile7" parent="Level/Tiles" parent_id_path=PackedInt32Array(1585413539, 732021165) index="6" unique_id=1588625869]
 position = Vector2(406, 347)
-initial_type = 4
-button_id = 1
 
 [node name="Tile8" parent="Level/Tiles" parent_id_path=PackedInt32Array(1585413539, 732021165) index="7" unique_id=1466432266]
 position = Vector2(470, 347)
@@ -39,12 +36,10 @@ position = Vector2(470, 347)
 position = Vector2(534, 347)
 
 [node name="Player" parent="Level/Entities" parent_id_path=PackedInt32Array(1585413539, 939217098) index="0" unique_id=42957711]
-position = Vector2(714, 191)
-
-[node name="StarBee" parent="Level/Entities" parent_id_path=PackedInt32Array(1585413539, 939217098) index="1" unique_id=657725898]
-position = Vector2(405, 286)
+position = Vector2(406, 219)
 
 [editable path="Level"]
 [editable path="Level/Tiles/Tile"]
 [editable path="Level/Tiles/Tile2"]
 [editable path="Level/Tiles/Tile9"]
+[editable path="Level/Entities/Player"]

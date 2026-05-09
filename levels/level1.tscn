@@ -30,3 +30,5 @@ initial_type = 5
 [node name="Entities" type="Node2D" parent="." unique_id=781729888]
 
 [node name="Player" parent="Entities" unique_id=42957711 instance=ExtResource("3_61w3m")]
+
+[editable path="Entities/Player"]
