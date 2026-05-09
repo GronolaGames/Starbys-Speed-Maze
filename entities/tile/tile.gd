@@ -1,3 +1,4 @@
+@tool
 extends Area2D
 
 enum Types { PATH, WALL, START, SPIKE, BUTTON, END }
@@ -18,3 +19,9 @@ var textures = [
 	load("res://assets/tile_finish.png")
 ]
 var curr_type : int = Types.PATH
+
+func _process(_delta: float) -> void:
+	if Engine.is_editor_hint():
+		for index in Types.size():
+			if index == initial_type:
+				sprite.texture = textures[index]
