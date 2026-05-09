@@ -9,3 +9,4 @@ enum directions { LEFT, RIGHT, UP, DOWN }
 
 var coords : Vector2i
 var facing : int
+var rebounded : bool

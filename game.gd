@@ -50,7 +50,8 @@ func _process(_delta: float) -> void:
 		if player_moved:
 			for bee in bees:
 				print(bee.initial_coords)
-				move_bee(bee)
+				if !bee.rebounded:
+					move_bee(bee)
 			check_bee_collision()
 
 # Attempts to move the player in their desired direction.
@@ -157,33 +158,43 @@ func move_bee(bee : Area2D) -> void:
 			direction = Vector2i(0, -1)
 		bee.directions.DOWN:
 			direction = Vector2i(0, 1)
-			
-	print(bee.coords + direction)
+	
 	if bee.coords.x + direction.x >= level.board_area.x || bee.coords.y + direction.y >= level.board_area.y || bee.coords + direction < Vector2i.ZERO:
 		direction *= -1
-		match bee.facing:
-			bee.directions.LEFT:
-				bee.facing = bee.directions.RIGHT
-				bee.sprite.flip_h = false
-			bee.directions.RIGHT:
-				bee.facing = bee.directions.LEFT
-				bee.sprite.flip_h = true
-			bee.directions.UP:
-				bee.facing = bee.directions.DOWN
-			bee.directions.DOWN:
-				bee.facing = bee.directions.UP
+		change_bee_direction(bee)
 		print(bee.facing)
 	
 	bee.coords += direction
 	
 	for tile in tiles:
-		if bee.coords == tile.coords:
+		if bee.coords == tile.coords && tile.curr_type != tile.Types.WALL:
 			bee.global_position = tile.global_position
 			break
-	
-	print(bee.coords)
+		elif bee.coords == tile.coords && tile.curr_type == tile.Types.WALL:
+			bee.coords -= direction
+			change_bee_direction(bee)
+			if !bee.rebounded:
+				bee.rebounded = true
+				move_bee(bee)
+			elif bee.rebounded:
+				change_bee_direction(bee)
+	bee.rebounded = false
 
+# Kills the player if they are on the same tile as the bee.
 func check_bee_collision() -> void:
 	for bee in bees:
 		if player.coords == bee.coords:
 			kill_player()
+
+func change_bee_direction(bee : Area2D) -> void:
+	match bee.facing:
+		bee.directions.LEFT:
+			bee.sprite.flip_h = false
+			bee.facing = bee.directions.RIGHT
+		bee.directions.RIGHT:
+			bee.sprite.flip_h = true
+			bee.facing = bee.directions.LEFT
+		bee.directions.UP:
+			bee.facing = bee.directions.DOWN
+		bee.directions.DOWN:
+			bee.facing = bee.directions.UP
