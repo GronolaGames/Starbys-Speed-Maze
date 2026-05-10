@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c6gp8rty7gost" path="res://game.gd" id="1_e2o6t"]
 [ext_resource type="PackedScene" uid="uid://chiyo88cpc6de" path="res://levels/test_level.tscn" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://p186c26mnwi5" path="res://ui/ui.tscn" id="3_feb5d"]
 
 [node name="Game" type="Node2D" unique_id=1578149809]
 script = ExtResource("1_e2o6t")
@@ -38,8 +39,16 @@ position = Vector2(534, 347)
 [node name="Player" parent="Level/Entities" parent_id_path=PackedInt32Array(1585413539, 939217098) index="0" unique_id=42957711]
 position = Vector2(406, 219)
 
+[node name="UI" parent="." unique_id=1992526457 instance=ExtResource("3_feb5d")]
+
+[node name="SecondsTimer" type="Timer" parent="." unique_id=1834500172]
+
+[connection signal="timeout" from="SecondsTimer" to="." method="_on_seconds_timer_timeout"]
+
 [editable path="Level"]
 [editable path="Level/Tiles/Tile"]
 [editable path="Level/Tiles/Tile2"]
 [editable path="Level/Tiles/Tile9"]
 [editable path="Level/Entities/Player"]
+[editable path="UI"]
+[editable path="UI/HUD"]

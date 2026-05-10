@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dnmqomlqkqs2h"]
+
+[ext_resource type="FontFile" uid="uid://dg0rt6m676n2e" path="res://assets/ARCADECLASSIC.TTF" id="1_rbyyf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_276te"]
+font = ExtResource("1_rbyyf")
+font_size = 64
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
+[node name="HUD" type="Control" unique_id=1843801429]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TimeLeft" type="Label" parent="." unique_id=2012990413]
+layout_mode = 1
+offset_left = 537.0
+offset_top = 17.0
+offset_right = 607.0
+offset_bottom = 82.0
+text = "60"
+label_settings = SubResource("LabelSettings_276te")
+horizontal_alignment = 1

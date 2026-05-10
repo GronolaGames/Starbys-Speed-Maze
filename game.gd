@@ -1,11 +1,14 @@
 extends Node2D
 
 @onready var level : Node2D = $Level
+@onready var seconds_timer : Timer = $SecondsTimer
+@onready var timer_label = $UI/HUD/TimeLeft
 @onready var player : Area2D = level.player
 @onready var tiles : Array = level.tiles
 @onready var bees : Array = level.bees
 
 var player_moved : bool
+var time_left : int = 25
 var can_move : bool = true
 var curr_level : int = 0
 var levels = [
@@ -29,6 +32,9 @@ func _ready() -> void:
 				bee.global_position = tile.global_position
 			if bee.facing == bee.directions.LEFT:
 				bee.sprite.flip_h = true
+	
+	timer_label.text = str(time_left)
+	seconds_timer.start(1)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -197,3 +203,12 @@ func change_bee_direction(bee : Area2D) -> void:
 			bee.facing = bee.directions.DOWN
 		bee.directions.DOWN:
 			bee.facing = bee.directions.UP
+
+func _on_seconds_timer_timeout() -> void:
+	time_left -= 1
+	timer_label.text = str(time_left)
+	if time_left > 0:
+		seconds_timer.start(1)
+	else:
+		seconds_timer.stop()
+		print("Game Over!")
