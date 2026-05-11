@@ -5,3 +5,4 @@ extends Node2D
 @onready var player = $Entities/Player
 @onready var tiles = $Tiles.get_children()
 @onready var bees = get_tree().get_nodes_in_group("Bee")
+@onready var stopwatches = get_tree().get_nodes_in_group("Stopwatch")

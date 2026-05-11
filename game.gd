@@ -6,6 +6,7 @@ extends Node2D
 @onready var player : Area2D = level.player
 @onready var tiles : Array = level.tiles
 @onready var bees : Array = level.bees
+@onready var stopwatches : Array = level.stopwatches
 
 var player_moved : bool
 var time_left : int = 25
@@ -32,7 +33,10 @@ func _ready() -> void:
 				bee.global_position = tile.global_position
 			if bee.facing == bee.directions.LEFT:
 				bee.sprite.flip_h = true
-	
+			
+		for stopwatch in stopwatches:
+			if stopwatch.coords == tile.coords:
+				stopwatch.global_position = tile.global_position
 	timer_label.text = str(time_left)
 	seconds_timer.start(1)
 
@@ -59,6 +63,8 @@ func _process(_delta: float) -> void:
 				if !bee.rebounded:
 					move_bee(bee)
 			check_bee_collision()
+			for stopwatch in stopwatches:
+				check_stopwatch_collision(stopwatch)
 
 # Attempts to move the player in their desired direction.
 func move_player(direction: Vector2i) -> void:
@@ -141,6 +147,7 @@ func change_level() -> void:
 	player = level.player
 	tiles = level.tiles
 	bees = level.bees
+	stopwatches = level.stopwatches
 	for tile in tiles:
 		tile.curr_type = tile.initial_type
 		if tile.curr_type == tile.Types.START:
@@ -151,7 +158,7 @@ func change_level() -> void:
 		bee.facing = bee.initial_facing
 	update_tile_sprites()
 
-# Moves the bee's position based on its direction.
+# Moves a bee's position based on its direction.
 func move_bee(bee : Area2D) -> void:
 	var direction : Vector2i
 	match bee.facing:
@@ -191,6 +198,7 @@ func check_bee_collision() -> void:
 		if player.coords == bee.coords:
 			kill_player()
 
+# Changes the bee's direction to the opposite of what it is currently facing.
 func change_bee_direction(bee : Area2D) -> void:
 	match bee.facing:
 		bee.directions.LEFT:
@@ -204,6 +212,7 @@ func change_bee_direction(bee : Area2D) -> void:
 		bee.directions.DOWN:
 			bee.facing = bee.directions.UP
 
+# Lowers the timer's value by 1 every second.
 func _on_seconds_timer_timeout() -> void:
 	time_left -= 1
 	timer_label.text = str(time_left)
@@ -212,3 +221,13 @@ func _on_seconds_timer_timeout() -> void:
 	else:
 		seconds_timer.stop()
 		print("Game Over!")
+
+# Determines whether or not the player has collected a stopwatch.
+func check_stopwatch_collision(stopwatch : Area2D) -> void:
+	if player.coords == stopwatch.coords && !stopwatch.collected:
+		stopwatch.sprite.visible = false
+		stopwatch.collected = true
+		for second in stopwatch.value:
+			time_left += 1
+			timer_label.text = str(time_left)
+			await get_tree().create_timer(0.05).timeout

@@ -39,6 +39,13 @@ position = Vector2(534, 347)
 [node name="Player" parent="Level/Entities" parent_id_path=PackedInt32Array(1585413539, 939217098) index="0" unique_id=42957711]
 position = Vector2(406, 219)
 
+[node name="Stopwatch" parent="Level/Entities" parent_id_path=PackedInt32Array(1585413539, 939217098) index="1" unique_id=1524572615]
+position = Vector2(534, 219)
+coords = Vector2i(2, 0)
+
+[node name="StarBee" parent="Level/Entities" parent_id_path=PackedInt32Array(1585413539, 939217098) index="2" unique_id=657725898]
+position = Vector2(534, 283)
+
 [node name="UI" parent="." unique_id=1992526457 instance=ExtResource("3_feb5d")]
 
 [node name="SecondsTimer" type="Timer" parent="." unique_id=1834500172]
