@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d287dx5lx1f5n"]
+
+[ext_resource type="Texture2D" uid="uid://b8hx3e36ow0m0" path="res://assets/moon_bee.png" id="1_7ji8b"]
+[ext_resource type="Script" uid="uid://cpis3cw7p7ru0" path="res://entities/moon_bee/moon_bee.gd" id="1_y4q2a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y4q2a"]
+
+[node name="MoonBee" type="Area2D" unique_id=1468304318 groups=["Moon Bee"]]
+z_index = 1
+script = ExtResource("1_y4q2a")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=422492227]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_7ji8b")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1364289233]
+shape = SubResource("RectangleShape2D_y4q2a")
+
+[node name="MoveCooldown" type="Timer" parent="." unique_id=1873474249]

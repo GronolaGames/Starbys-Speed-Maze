@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://trdoy4akkvil" path="res://entities/player/player.tscn" id="3_o6mel"]
 [ext_resource type="Texture2D" uid="uid://b4dyw6cyjq7rp" path="res://assets/tile_finish.png" id="5_ur00s"]
 [ext_resource type="PackedScene" uid="uid://don8hem3rb03q" path="res://entities/stopwatch/stopwatch.tscn" id="7_ur00s"]
-[ext_resource type="PackedScene" uid="uid://cw2d51knik7hx" path="res://entities/bee/star_bee.tscn" id="7_wndkh"]
+[ext_resource type="PackedScene" uid="uid://d287dx5lx1f5n" path="res://entities/moon_bee/moon_bee.tscn" id="8_wndkh"]
 
 [node name="Level" type="Node2D" unique_id=1585413539]
 script = ExtResource("1_gmgay")
@@ -71,7 +71,7 @@ position = Vector2(487, 252)
 position = Vector2(547, 372)
 coords = Vector2i(1, 2)
 
-[node name="StarBee" parent="Entities" unique_id=657725898 instance=ExtResource("7_wndkh")]
+[node name="MoonBee" parent="Entities" unique_id=1468304318 instance=ExtResource("8_wndkh")]
 position = Vector2(607, 312)
 initial_coords = Vector2i(2, 1)
 initial_facing = 0

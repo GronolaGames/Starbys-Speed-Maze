@@ -2,10 +2,12 @@ extends Node2D
 
 @onready var level : Node2D = $Level
 @onready var seconds_timer : Timer = $SecondsTimer
+@onready var moon_bee_timer : Timer = $MoonBeeTimer
 @onready var timer_label = $UI/HUD/TimeLeft
 @onready var player : Area2D = level.player
 @onready var tiles : Array = level.tiles
 @onready var bees : Array = level.bees
+@onready var moon_bees : Array = level.moon_bees
 @onready var stopwatches : Array = level.stopwatches
 
 var player_moved : bool
@@ -16,6 +18,8 @@ var levels = [
 	load("res://levels/test_level.tscn"),
 	load("res://levels/level1.tscn")
 ]
+
+const MOON_BEE_COOLDOWN = 0.25
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -33,12 +37,21 @@ func _ready() -> void:
 				bee.global_position = tile.global_position
 			if bee.facing == bee.directions.LEFT:
 				bee.sprite.flip_h = true
-			
+		
+		for moon_bee in moon_bees:
+			moon_bee.coords = moon_bee.initial_coords
+			moon_bee.facing = moon_bee.initial_facing
+			if moon_bee.coords == tile.coords:
+				moon_bee.global_position = tile.global_position
+			if moon_bee.facing == moon_bee.directions.LEFT:
+				moon_bee.sprite.flip_h = true
+		
 		for stopwatch in stopwatches:
 			if stopwatch.coords == tile.coords:
 				stopwatch.global_position = tile.global_position
 	timer_label.text = str(time_left)
 	seconds_timer.start(1)
+	moon_bee_timer.start(MOON_BEE_COOLDOWN)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -102,6 +115,7 @@ func move_player(direction: Vector2i) -> void:
 func kill_player() -> void:
 	player_moved = false
 	can_move = false
+	moon_bee_timer.stop()
 	player.animation_player.play("hurt")
 	await player.animation_player.animation_finished
 	for tile in tiles:
@@ -121,8 +135,21 @@ func kill_player() -> void:
 			bee.sprite.flip_h = true
 		else:
 			bee.sprite.flip_h = false
+	
+	for moon_bee in moon_bees:
+		moon_bee.coords = moon_bee.initial_coords
+		moon_bee.facing = moon_bee.initial_facing
+		for tile in tiles:
+			if moon_bee.coords == tile.coords:
+				moon_bee.global_position = tile.global_position
+				break 
+		if moon_bee.facing == moon_bee.directions.LEFT:
+			moon_bee.sprite.flip_h = true
+		else:
+			moon_bee.sprite.flip_h = false
 	update_tile_sprites()
 	can_move = true
+	moon_bee_timer.start(MOON_BEE_COOLDOWN)
 
 # Updates tile sprites in the event of a type change.
 func update_tile_sprites() -> void:
@@ -146,6 +173,7 @@ func change_level() -> void:
 	player = level.player
 	tiles = level.tiles
 	bees = level.bees
+	moon_bees = level.moon_bees
 	stopwatches = level.stopwatches
 	for tile in tiles:
 		tile.curr_type = tile.initial_type
@@ -159,6 +187,14 @@ func change_level() -> void:
 			bee.sprite.flip_h = true
 		else:
 			bee.sprite.flip_h = false
+	
+	for moon_bee in moon_bees:
+		moon_bee.coords = moon_bee.initial_coords
+		moon_bee.facing = moon_bee.initial_facing
+		if moon_bee.facing == moon_bee.directions.LEFT:
+			moon_bee.sprite.flip_h = true
+		else:
+			moon_bee.sprite.flip_h = false
 	update_tile_sprites()
 
 # Moves a bee's position based on its direction.
@@ -193,12 +229,14 @@ func move_bee(bee : Area2D) -> void:
 			elif bee.rebounded:
 				change_bee_direction(bee)
 	bee.rebounded = false
-	print(bee.coords)
 
 # Kills the player if they are on the same tile as the bee.
 func check_bee_collision() -> void:
 	for bee in bees:
 		if player.coords == bee.coords:
+			kill_player()
+	for moon_bee in moon_bees:
+		if player.coords == moon_bee.coords:
 			kill_player()
 
 # Changes the bee's direction to the opposite of what it is currently facing.
@@ -234,3 +272,11 @@ func check_stopwatch_collision(stopwatch : Area2D) -> void:
 			time_left += 1
 			timer_label.text = str(time_left)
 			await get_tree().create_timer(0.05).timeout
+
+# Moves all moon bees when the movement cooldown ends.
+func _on_moon_bee_timer_timeout() -> void:
+	for moon_bee in moon_bees:
+		if !moon_bee.rebounded:
+			move_bee(moon_bee)
+	moon_bee_timer.start(MOON_BEE_COOLDOWN)
+	check_bee_collision()

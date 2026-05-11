@@ -23,6 +23,7 @@ position = Vector2(406, 283)
 
 [node name="Tile5" parent="Level/Tiles" parent_id_path=PackedInt32Array(1585413539, 732021165) index="4" unique_id=2121699383]
 position = Vector2(470, 283)
+button_id = 1
 
 [node name="Tile6" parent="Level/Tiles" parent_id_path=PackedInt32Array(1585413539, 732021165) index="5" unique_id=1121259825]
 position = Vector2(534, 283)
@@ -43,20 +44,27 @@ position = Vector2(406, 219)
 position = Vector2(534, 219)
 coords = Vector2i(2, 0)
 
-[node name="StarBee" parent="Level/Entities" parent_id_path=PackedInt32Array(1585413539, 939217098) index="2" unique_id=657725898]
-position = Vector2(470, 283)
-initial_facing = 2
+[node name="MoonBee" parent="Level/Entities" parent_id_path=PackedInt32Array(1585413539, 939217098) index="2" unique_id=1468304318]
+position = Vector2(536, 282)
+
+[node name="Sprite" parent="Level/Entities/MoonBee" index="0" unique_id=422492227]
+flip_h = true
 
 [node name="UI" parent="." unique_id=1992526457 instance=ExtResource("3_feb5d")]
 
 [node name="SecondsTimer" type="Timer" parent="." unique_id=1834500172]
 
+[node name="MoonBeeTimer" type="Timer" parent="." unique_id=1655271208]
+wait_time = 0.25
+
 [connection signal="timeout" from="SecondsTimer" to="." method="_on_seconds_timer_timeout"]
+[connection signal="timeout" from="MoonBeeTimer" to="." method="_on_moon_bee_timer_timeout"]
 
 [editable path="Level"]
 [editable path="Level/Tiles/Tile"]
 [editable path="Level/Tiles/Tile2"]
 [editable path="Level/Tiles/Tile9"]
 [editable path="Level/Entities/Player"]
+[editable path="Level/Entities/MoonBee"]
 [editable path="UI"]
 [editable path="UI/HUD"]
