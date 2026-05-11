@@ -7,7 +7,6 @@
 
 [node name="StarBee" type="Area2D" unique_id=657725898 groups=["Bee"]]
 script = ExtResource("1_axepe")
-type = 1
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1464504148]
 scale = Vector2(0.5, 0.5)

@@ -44,8 +44,8 @@ position = Vector2(534, 219)
 coords = Vector2i(2, 0)
 
 [node name="StarBee" parent="Level/Entities" parent_id_path=PackedInt32Array(1585413539, 939217098) index="2" unique_id=657725898]
-position = Vector2(534, 283)
-initial_facing = 3
+position = Vector2(470, 283)
+initial_facing = 2
 
 [node name="UI" parent="." unique_id=1992526457 instance=ExtResource("3_feb5d")]
 
