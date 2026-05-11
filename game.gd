@@ -59,7 +59,6 @@ func _process(_delta: float) -> void:
 		check_bee_collision()
 		if player_moved:
 			for bee in bees:
-				print(bee.initial_coords)
 				if !bee.rebounded:
 					move_bee(bee)
 			check_bee_collision()
@@ -156,6 +155,10 @@ func change_level() -> void:
 	for bee in bees:
 		bee.coords = bee.initial_coords
 		bee.facing = bee.initial_facing
+		if bee.facing == bee.directions.LEFT:
+			bee.sprite.flip_h = true
+		else:
+			bee.sprite.flip_h = false
 	update_tile_sprites()
 
 # Moves a bee's position based on its direction.
@@ -171,10 +174,9 @@ func move_bee(bee : Area2D) -> void:
 		bee.directions.DOWN:
 			direction = Vector2i(0, 1)
 	
-	if bee.coords.x + direction.x >= level.board_area.x || bee.coords.y + direction.y >= level.board_area.y || bee.coords + direction < Vector2i.ZERO:
+	if bee.coords.x + direction.x >= level.board_area.x || bee.coords.y + direction.y >= level.board_area.y || bee.coords.x + direction.x < 0 || bee.coords.y + direction.y <0:
 		direction *= -1
 		change_bee_direction(bee)
-		print(bee.facing)
 	
 	bee.coords += direction
 	
@@ -191,6 +193,7 @@ func move_bee(bee : Area2D) -> void:
 			elif bee.rebounded:
 				change_bee_direction(bee)
 	bee.rebounded = false
+	print(bee.coords)
 
 # Kills the player if they are on the same tile as the bee.
 func check_bee_collision() -> void:
