@@ -68,11 +68,17 @@ var levels = [
 ]
 ```
 
+Step #10: Finally, right click on your Level node, click on "Attach Script", and attach the existing "level.gd" script to the node.
+
 If you have completed all steps, then you have successfully created your level! To test it, press F5 or click the "Run Project" button
 in the top right corner. Then, if everything worked, your level should show up in whatever position you added it in (levels at the top of the
 level list show up first).
 
 ## Object Properties
+
+### Level:
+- **Board Area:** - The length and width of the entire board, in tiles. This is useful for ensuring the player does not go out of bounds.
+  For example, if your board is a 3x2 grid, put '3' for the 'x' value and '2' for the 'y' value.
 
 ### Tile:
 - **Coords:** The tile's position on the screen compared to other tiles. A higher 'x' value means the tile is closer to the right, and a higher 'y'
