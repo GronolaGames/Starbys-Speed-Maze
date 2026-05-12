@@ -17,8 +17,10 @@ var curr_level : int = 0
 var levels = [
 	load("res://levels/test_level.tscn"),
 	load("res://levels/level1.tscn"),
-	load("res://levels/level_2.tscn"),
-	load("res://levels/level3.tscn")
+	load("res://levels/level2.tscn"),
+	load("res://levels/level3.tscn"),
+	load("res://levels/level4.tscn"),
+	load("res://levels/level5.tscn")
 ]
 
 const MOON_BEE_COOLDOWN = 0.25
