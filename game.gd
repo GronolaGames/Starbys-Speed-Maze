@@ -86,7 +86,7 @@ func move_player(direction: Vector2i) -> void:
 	player_moved = true
 	
 	player.coords += direction
-	if player.coords.x >= level.board_area.x || player.coords.y >= level.board_area.y || player.coords < Vector2i.ZERO:
+	if player.coords.x > level.board_area.x || player.coords.y > level.board_area.y || player.coords <= Vector2i.ZERO:
 		player.coords -= direction
 		player_moved = false
 	
@@ -212,7 +212,7 @@ func move_bee(bee : Area2D) -> void:
 		bee.directions.DOWN:
 			direction = Vector2i(0, 1)
 	
-	if bee.coords.x + direction.x >= level.board_area.x || bee.coords.y + direction.y >= level.board_area.y || bee.coords.x + direction.x < 0 || bee.coords.y + direction.y <0:
+	if bee.coords.x + direction.x > level.board_area.x || bee.coords.y + direction.y > level.board_area.y || bee.coords.x + direction.x <= 0 || bee.coords.y + direction.y <= 0:
 		direction *= -1
 		change_bee_direction(bee)
 	

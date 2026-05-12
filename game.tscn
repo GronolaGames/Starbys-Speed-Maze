@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c6gp8rty7gost" path="res://game.gd" id="1_e2o6t"]
 [ext_resource type="PackedScene" uid="uid://chiyo88cpc6de" path="res://levels/test_level.tscn" id="2_e2o6t"]
+[ext_resource type="Texture2D" uid="uid://dd030y5s51sgv" path="res://assets/tile_black.png" id="3_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://p186c26mnwi5" path="res://ui/ui.tscn" id="3_feb5d"]
 
 [node name="Game" type="Node2D" unique_id=1578149809]
@@ -14,6 +15,10 @@ position = Vector2(498, 225)
 
 [node name="Tile2" parent="Level/Tiles" parent_id_path=PackedInt32Array(1585413539, 732021165) index="1" unique_id=1097186824]
 position = Vector2(562, 225)
+initial_type = 1
+
+[node name="TileSprite" parent="Level/Tiles/Tile2" index="0" unique_id=1479725602]
+texture = ExtResource("3_fc0e3")
 
 [node name="Tile3" parent="Level/Tiles" parent_id_path=PackedInt32Array(1585413539, 732021165) index="2" unique_id=1737076311]
 position = Vector2(626, 225)
@@ -41,13 +46,14 @@ position = Vector2(626, 353)
 position = Vector2(498, 225)
 
 [node name="Stopwatch" parent="Level/Entities" parent_id_path=PackedInt32Array(1585413539, 939217098) index="1" unique_id=1524572615]
-position = Vector2(626, 225)
-coords = Vector2i(2, 0)
+position = Vector2(620, 229)
+coords = Vector2i(3, 1)
 
 [node name="MoonBee" parent="Level/Entities" parent_id_path=PackedInt32Array(1585413539, 939217098) index="2" unique_id=1468304318]
 position = Vector2(628, 288)
 
 [node name="Sprite" parent="Level/Entities/MoonBee" index="0" unique_id=422492227]
+position = Vector2(-1, -8)
 flip_h = true
 
 [node name="UI" parent="." unique_id=1992526457 instance=ExtResource("3_feb5d")]

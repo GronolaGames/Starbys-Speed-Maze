@@ -12,19 +12,20 @@ board_area = Vector2i(4, 1)
 
 [node name="Tile" parent="Tiles" unique_id=410204673 instance=ExtResource("2_ua5ty")]
 position = Vector2(465, 295)
+coords = Vector2i(1, 1)
 initial_type = 2
 
 [node name="Tile2" parent="Tiles" unique_id=1360536755 instance=ExtResource("2_ua5ty")]
 position = Vector2(529, 294)
-coords = Vector2i(1, 0)
+coords = Vector2i(2, 1)
 
 [node name="Tile3" parent="Tiles" unique_id=1136905083 instance=ExtResource("2_ua5ty")]
 position = Vector2(593, 294)
-coords = Vector2i(2, 0)
+coords = Vector2i(3, 1)
 
 [node name="Tile4" parent="Tiles" unique_id=1909122117 instance=ExtResource("2_ua5ty")]
 position = Vector2(657, 294)
-coords = Vector2i(3, 0)
+coords = Vector2i(4, 1)
 initial_type = 5
 
 [node name="Entities" type="Node2D" parent="." unique_id=781729888]

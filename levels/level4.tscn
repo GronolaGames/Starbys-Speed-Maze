@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://de623ndwpdue0"]
+
+[ext_resource type="Script" uid="uid://gd0ct64dr58w" path="res://level.gd" id="1_rxes3"]
+
+[node name="Level" type="Node2D" unique_id=278404739]
+script = ExtResource("1_rxes3")
+
+[node name="Tiles" type="Node2D" parent="." unique_id=1321022231]
+
+[node name="Entities" type="Node2D" parent="." unique_id=877573322]
