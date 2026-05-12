@@ -16,7 +16,9 @@ var can_move : bool = true
 var curr_level : int = 0
 var levels = [
 	load("res://levels/test_level.tscn"),
-	load("res://levels/level1.tscn")
+	load("res://levels/level1.tscn"),
+	load("res://levels/level_2.tscn"),
+	load("res://levels/level3.tscn")
 ]
 
 const MOON_BEE_COOLDOWN = 0.25
@@ -178,8 +180,8 @@ func change_level() -> void:
 	for tile in tiles:
 		tile.curr_type = tile.initial_type
 		if tile.curr_type == tile.Types.START:
+			player.coords = tile.coords
 			player.global_position = tile.global_position
-	
 	for bee in bees:
 		bee.coords = bee.initial_coords
 		bee.facing = bee.initial_facing
