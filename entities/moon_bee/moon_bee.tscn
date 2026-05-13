@@ -5,12 +5,11 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y4q2a"]
 
-[node name="MoonBee" type="Area2D" unique_id=1468304318 groups=["Moon Bee"]]
+[node name="MoonBee" type="Area2D" unique_id=1468304318 groups=["Lethal", "Moon Bee"]]
 z_index = 1
 script = ExtResource("1_y4q2a")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=422492227]
-scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_7ji8b")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1364289233]

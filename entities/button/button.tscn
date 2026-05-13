@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://boedwch3lygl6"]
+
+[ext_resource type="Texture2D" uid="uid://cyyb371s5ek3w" path="res://assets/starby_button_uncovered.png" id="1_4tlb3"]
+[ext_resource type="Script" uid="uid://bj6s3er3qy5sx" path="res://entities/button/button.gd" id="1_7gf2j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7gf2j"]
+
+[node name="Button" type="Area2D" unique_id=232510612 groups=["Button"]]
+script = ExtResource("1_7gf2j")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=9830973]
+texture = ExtResource("1_4tlb3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2034328872]
+shape = SubResource("RectangleShape2D_7gf2j")

@@ -5,7 +5,7 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_axepe"]
 
-[node name="StarBee" type="Area2D" unique_id=657725898 groups=["Bee"]]
+[node name="StarBee" type="Area2D" unique_id=657725898 groups=["Bee", "Lethal"]]
 script = ExtResource("1_axepe")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1464504148]

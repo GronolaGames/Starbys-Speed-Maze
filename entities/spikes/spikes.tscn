@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://buensm808pe7s"]
+
+[ext_resource type="Script" uid="uid://do61xrf25yqle" path="res://entities/spikes/spikes.gd" id="1_k732o"]
+[ext_resource type="Texture2D" uid="uid://b1p3ckl573i1p" path="res://assets/spikes.png" id="1_nohny"]
+[ext_resource type="Texture2D" uid="uid://bkwsxj4nqqujk" path="res://assets/spikes_retracted.png" id="2_k732o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4wn0t"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pvm3v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_nohny")
+}],
+"loop": true,
+"name": &"active",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_k732o")
+}],
+"loop": true,
+"name": &"inactive",
+"speed": 5.0
+}]
+
+[node name="Spikes" type="Area2D" unique_id=1870395200 groups=["Lethal"]]
+script = ExtResource("1_k732o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2083203901]
+shape = SubResource("RectangleShape2D_4wn0t")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1304465383]
+sprite_frames = SubResource("SpriteFrames_pvm3v")
+animation = &"active"

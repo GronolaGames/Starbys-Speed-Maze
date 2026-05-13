@@ -2,34 +2,58 @@
 
 [ext_resource type="Script" uid="uid://gd0ct64dr58w" path="res://level.gd" id="1_b3oru"]
 [ext_resource type="PackedScene" uid="uid://dypo7e4amohgi" path="res://entities/tile/tile.tscn" id="2_ua5ty"]
-[ext_resource type="PackedScene" uid="uid://trdoy4akkvil" path="res://entities/player/player.tscn" id="3_61w3m"]
+[ext_resource type="Texture2D" uid="uid://dftb6x6bexpa6" path="res://assets/tiles.png" id="4_ua5ty"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_61w3m"]
+texture = ExtResource("4_ua5ty")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/custom_data_0 = "Tile"
+1:0/0 = 0
+1:0/0/custom_data_0 = "Wall"
+0:1/0 = 0
+0:1/0/custom_data_0 = "Start"
+1:1/0 = 0
+1:1/0/custom_data_0 = "End"
+0:2/0 = 0
+0:2/0/custom_data_0 = "Start"
+1:2/0 = 0
+1:2/0/custom_data_0 = "End"
+
+[sub_resource type="TileSet" id="TileSet_pdpul"]
+tile_size = Vector2i(128, 128)
+custom_data_layer_0/name = "TileType"
+custom_data_layer_0/type = 4
+sources/2 = SubResource("TileSetAtlasSource_61w3m")
 
 [node name="Level" type="Node2D" unique_id=2110258308]
 script = ExtResource("1_b3oru")
-board_area = Vector2i(4, 1)
+board_area = Vector2i(2, 2)
 
-[node name="Tiles" type="Node2D" parent="." unique_id=1670756469]
+[node name="Tiles3" type="Node2D" parent="." unique_id=1670756469]
+visible = false
 
-[node name="Tile" parent="Tiles" unique_id=410204673 instance=ExtResource("2_ua5ty")]
-position = Vector2(465, 295)
-coords = Vector2i(1, 1)
+[node name="Tile" parent="Tiles3" unique_id=410204673 instance=ExtResource("2_ua5ty")]
+position = Vector2(529, 295)
 initial_type = 2
 
-[node name="Tile2" parent="Tiles" unique_id=1360536755 instance=ExtResource("2_ua5ty")]
-position = Vector2(529, 294)
-coords = Vector2i(2, 1)
+[node name="Tile2" parent="Tiles3" unique_id=1360536755 instance=ExtResource("2_ua5ty")]
+position = Vector2(593, 295)
+coords = Vector2i(1, 0)
 
-[node name="Tile3" parent="Tiles" unique_id=1136905083 instance=ExtResource("2_ua5ty")]
-position = Vector2(593, 294)
-coords = Vector2i(3, 1)
+[node name="Tile3" parent="Tiles3" unique_id=1136905083 instance=ExtResource("2_ua5ty")]
+position = Vector2(529, 359)
+coords = Vector2i(0, 1)
 
-[node name="Tile4" parent="Tiles" unique_id=1909122117 instance=ExtResource("2_ua5ty")]
-position = Vector2(657, 294)
-coords = Vector2i(4, 1)
+[node name="Tile4" parent="Tiles3" unique_id=1909122117 instance=ExtResource("2_ua5ty")]
+position = Vector2(593, 359)
+coords = Vector2i(1, 1)
 initial_type = 5
 
 [node name="Entities" type="Node2D" parent="." unique_id=781729888]
 
-[node name="Player" parent="Entities" unique_id=42957711 instance=ExtResource("3_61w3m")]
+[node name="ButtonLayers" type="Node2D" parent="." unique_id=259477436]
 
-[editable path="Entities/Player"]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=279776031]
+tile_map_data = PackedByteArray(0, 0, 3, 0, 2, 0, 2, 0, 0, 0, 1, 0, 0, 0, 4, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 3, 0, 3, 0, 2, 0, 0, 0, 0, 0, 0, 0, 4, 0, 3, 0, 2, 0, 1, 0, 1, 0, 0, 0)
+tile_set = SubResource("TileSet_pdpul")

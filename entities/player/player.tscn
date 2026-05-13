@@ -17,7 +17,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_bls4j"]
@@ -59,10 +59,11 @@ _data = {
 }
 
 [node name="Player" type="Area2D" unique_id=42957711]
+z_index = 1
 script = ExtResource("1_abrql")
 
 [node name="PlayerSprite" type="Sprite2D" parent="." unique_id=669030192]
-scale = Vector2(0.5, 0.5)
+visible = false
 texture = ExtResource("2_abrql")
 
 [node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=2077893446]

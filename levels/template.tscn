@@ -1,0 +1,40 @@
+[gd_scene format=4 uid="uid://rvqhr6i85035"]
+
+[ext_resource type="Script" uid="uid://gd0ct64dr58w" path="res://level.gd" id="1_6aolc"]
+[ext_resource type="Texture2D" uid="uid://dftb6x6bexpa6" path="res://assets/tiles.png" id="1_hgy38"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6aolc"]
+texture = ExtResource("1_hgy38")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/custom_data_0 = "Tile"
+1:0/0 = 0
+1:0/0/custom_data_0 = "Wall"
+0:1/0 = 0
+0:1/0/custom_data_0 = "Start"
+1:1/0 = 0
+1:1/0/custom_data_0 = "End"
+0:2/0 = 0
+0:2/0/custom_data_0 = "Start"
+1:2/0 = 0
+1:2/0/custom_data_0 = "End"
+
+[sub_resource type="TileSet" id="TileSet_uho38"]
+tile_size = Vector2i(128, 128)
+custom_data_layer_0/name = "TileType"
+custom_data_layer_0/type = 4
+sources/2 = SubResource("TileSetAtlasSource_6aolc")
+
+[node name="Level" type="Node2D" unique_id=1808536531]
+script = ExtResource("1_6aolc")
+
+[node name="Entities" type="Node2D" parent="." unique_id=631926931]
+
+[node name="ButtonLayers" type="Node2D" parent="." unique_id=1535048900]
+
+[node name="0" type="Node2D" parent="ButtonLayers" unique_id=1838648152]
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=114836315]
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAAAAAAAAgAAAAAAAAABAAAAAgAAAAAAAAACAAAAAgAAAAAAAAACAAEAAgAAAAAAAAADAAEAAgAAAAAAAAADAAIAAgABAAAAAAACAAIAAgABAAAAAAABAAIAAgABAAAAAAABAAEAAgAAAAAAAAAAAAEAAgAAAAAAAAADAAAAAgAAAAAAAAAEAAAAAgAAAAAAAAAEAAEAAgAAAAAAAAAAAAIAAgAAAAAAAAAEAAIAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAAQAAgAAAAAAAAAAAAUAAgAAAAEAAAABAAUAAgAAAAAAAAACAAUAAgABAAAAAAADAAUAAgABAAEAAAAEAAUAAgAAAAAAAAAFAAUAAgAAAAAAAAAGAAUAAgAAAAAAAAABAAMAAgAAAAAAAAACAAQAAgABAAAAAAADAAQAAgAAAAAAAAAEAAQAAgAAAAAAAAAEAAMAAgAAAAAAAAADAAMAAgAAAAAAAAACAAMAAgABAAAAAAABAAQAAgAAAAAAAAAFAAQAAgAAAAAAAAAGAAQAAgAAAAAAAAAFAAMAAgAAAAAAAAAFAAIAAgAAAAAAAAAGAAMAAgAAAAAAAAAGAAIAAgAAAAAAAAAGAAEAAgAAAAAAAAAGAAAAAgAAAAAAAAAFAAAAAgAAAAAAAAAFAAEAAgAAAAAAAAADAP//AgAAAAAAAAADAP7/AgAAAAAAAAADAP3/AgAAAAAAAAAEAP7/AgAAAAAAAAACAP7/AgAAAAAAAAA=")
+tile_set = SubResource("TileSet_uho38")
