@@ -11,7 +11,7 @@ extends Node2D
 @onready var stopwatches : Array = level.stopwatches
 
 var player_moved : bool
-var time_left : int = 25
+var time_left : int = 60
 var can_move : bool = true
 var curr_level : int = 0
 var levels = [
@@ -21,7 +21,8 @@ var levels = [
 	load("res://levels/level3.tscn"),
 	load("res://levels/level4.tscn"),
 	load("res://levels/level5.tscn"),
-	load("res://levels/level6.tscn")
+	load("res://levels/level6.tscn"),
+	load("res://levels/level7.tscn")
 ]
 
 const MOON_BEE_COOLDOWN = 0.25
