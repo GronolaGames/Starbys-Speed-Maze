@@ -20,7 +20,8 @@ var levels = [
 	load("res://levels/level2.tscn"),
 	load("res://levels/level3.tscn"),
 	load("res://levels/level4.tscn"),
-	load("res://levels/level5.tscn")
+	load("res://levels/level5.tscn"),
+	load("res://levels/level6.tscn")
 ]
 
 const MOON_BEE_COOLDOWN = 0.25
@@ -203,6 +204,7 @@ func change_level() -> void:
 
 # Moves a bee's position based on its direction.
 func move_bee(bee : Area2D) -> void:
+	var tile_found : bool = false
 	var direction : Vector2i
 	match bee.facing:
 		bee.directions.LEFT:
@@ -223,6 +225,7 @@ func move_bee(bee : Area2D) -> void:
 	for tile in tiles:
 		if bee.coords == tile.coords && tile.curr_type != tile.Types.WALL:
 			bee.global_position = tile.global_position
+			tile_found = true
 			break
 		elif bee.coords == tile.coords && tile.curr_type == tile.Types.WALL:
 			bee.coords -= direction
@@ -232,6 +235,16 @@ func move_bee(bee : Area2D) -> void:
 				move_bee(bee)
 			elif bee.rebounded:
 				change_bee_direction(bee)
+	
+	if !tile_found:
+		bee.coords -= direction
+		change_bee_direction(bee)
+		if !bee.rebounded:
+			bee.rebounded = true
+			move_bee(bee)
+		else:
+			change_bee_direction(bee)
+	
 	bee.rebounded = false
 
 # Kills the player if they are on the same tile as the bee.

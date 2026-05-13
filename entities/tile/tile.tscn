@@ -8,6 +8,8 @@ size = Vector2(248, 240)
 
 [node name="Tile" type="Area2D" unique_id=410204673]
 scale = Vector2(0.5, 0.5)
+monitoring = false
+monitorable = false
 script = ExtResource("1_pw5lg")
 
 [node name="TileSprite" type="Sprite2D" parent="." unique_id=1479725602]
