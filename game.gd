@@ -27,7 +27,8 @@ var levels = [
 	load("res://levels/level9.tscn"),
 	load("res://levels/level9.tscn"),
 	load("res://levels/level9.tscn"),
-	load("res://levels/level10.tscn")
+	load("res://levels/level10.tscn"),
+	load("res://levels/Evil_Bee(11).tscn")
 ]
 
 const MOON_BEE_COOLDOWN = 0.25
