@@ -15,14 +15,19 @@ var time_left : int = 60
 var can_move : bool = true
 var curr_level : int = 0
 var levels = [
-	load("res://levels/test_level.tscn"),
 	load("res://levels/level1.tscn"),
 	load("res://levels/level2.tscn"),
 	load("res://levels/level3.tscn"),
 	load("res://levels/level4.tscn"),
 	load("res://levels/level5.tscn"),
 	load("res://levels/level6.tscn"),
-	load("res://levels/level7.tscn")
+	load("res://levels/level7.tscn"),
+	load("res://levels/level8.tscn"),
+	load("res://levels/level9.tscn"),
+	load("res://levels/level9.tscn"),
+	load("res://levels/level9.tscn"),
+	load("res://levels/level9.tscn"),
+	load("res://levels/level10.tscn")
 ]
 
 const MOON_BEE_COOLDOWN = 0.25
