@@ -8,6 +8,7 @@
 [node name="Level2" type="Node2D" unique_id=133427534]
 script = ExtResource("1_pqqg8")
 board_area = Vector2i(9, 3)
+level_name = "Level 2"
 
 [node name="Tiles" type="Node2D" parent="." unique_id=1166935419]
 

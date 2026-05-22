@@ -4,6 +4,7 @@ extends Node2D
 @onready var seconds_timer : Timer = $SecondsTimer
 @onready var moon_bee_timer : Timer = $MoonBeeTimer
 @onready var timer_label = $UI/HUD/TimeLeft
+@onready var level_name_label = $UI/HUD/LevelName
 @onready var player : Area2D = level.player
 @onready var tiles : Array = level.tiles
 @onready var bees : Array = level.bees
@@ -14,6 +15,7 @@ var player_moved : bool
 var time_left : int = 60
 var can_move : bool = true
 var curr_level : int = 0
+var displayed_level_name : int = 1
 var levels = [
 	load("res://levels/level1.tscn"),
 	load("res://levels/level2.tscn"),
@@ -207,6 +209,15 @@ func change_level() -> void:
 		else:
 			moon_bee.sprite.flip_h = false
 	update_tile_sprites()
+	
+	print("Level" + str(curr_level))
+	displayed_level_name += 1
+	level_name_label.text = "Level " + str(displayed_level_name)
+	if curr_level >= 9 && curr_level <= 12:
+		displayed_level_name = 9
+		level_name_label.text = "Level " + str(displayed_level_name)
+		for num_question_marks in curr_level - 8:
+			level_name_label.text += "?"
 
 # Moves a bee's position based on its direction.
 func move_bee(bee : Area2D) -> void:
