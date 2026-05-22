@@ -83,6 +83,7 @@ level list show up first).
 ### Tile:
 - **Coords:** The tile's position on the screen compared to other tiles. A higher 'x' value means the tile is closer to the right, and a higher 'y'
   value means the tile is closer to the bottom.
+  **Note:** Be sure none of your tile coordinates are a lower value than 1. For example, (1, 1) is acceptable, but (0, 1) is not.
 
 - **Initial Type:** The tile's starting type value. Possible tile types include:
    - **Path:** A tile the player can walk through.
