@@ -30,12 +30,16 @@ text = "60"
 label_settings = SubResource("LabelSettings_276te")
 horizontal_alignment = 1
 
-[node name="LevelName" type="Label" parent="." unique_id=1354585416]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1281709721]
 layout_mode = 0
 offset_left = 549.0
-offset_top = 33.0
+offset_top = 29.0
 offset_right = 659.0
-offset_bottom = 66.0
+offset_bottom = 69.0
+
+[node name="LevelName" type="Label" parent="CenterContainer" unique_id=1354585416]
+layout_mode = 2
 text = "Level 1"
 label_settings = SubResource("LabelSettings_rbyyf")
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true

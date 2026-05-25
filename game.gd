@@ -4,7 +4,7 @@ extends Node2D
 @onready var seconds_timer : Timer = $SecondsTimer
 @onready var moon_bee_timer : Timer = $MoonBeeTimer
 @onready var timer_label = $UI/HUD/TimeLeft
-@onready var level_name_label = $UI/HUD/LevelName
+@onready var level_name_label = $UI/HUD/CenterContainer/LevelName
 @onready var player : Area2D = level.player
 @onready var tiles : Array = level.tiles
 @onready var bees : Array = level.bees
@@ -29,8 +29,7 @@ var levels = [
 	load("res://levels/level9.tscn"),
 	load("res://levels/level9.tscn"),
 	load("res://levels/level9.tscn"),
-	load("res://levels/level10.tscn"),
-	load("res://levels/Evil_Bee(11).tscn")
+	load("res://levels/level10.tscn")
 ]
 
 const MOON_BEE_COOLDOWN = 0.25
@@ -118,6 +117,7 @@ func move_player(direction: Vector2i) -> void:
 				curr_level += 1
 				if curr_level == levels.size():
 					curr_level = 0
+					displayed_level_name = 0
 				change_level()
 			break
 	
@@ -211,7 +211,6 @@ func change_level() -> void:
 			moon_bee.sprite.flip_h = false
 	update_tile_sprites()
 	
-	print("Level" + str(curr_level))
 	displayed_level_name += 1
 	level_name_label.text = "Level " + str(displayed_level_name)
 	if curr_level >= 9 && curr_level <= 12:

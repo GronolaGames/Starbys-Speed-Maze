@@ -7,30 +7,29 @@
 [node name="Level" type="Node2D" unique_id=4767093]
 script = ExtResource("1_h7pi5")
 board_area = Vector2i(2, 2)
-level_name = "Level 9?"
 
 [node name="Tiles" type="Node2D" parent="." unique_id=1911892055]
 
 [node name="Tile" parent="Tiles" unique_id=410204673 instance=ExtResource("2_6mid5")]
-position = Vector2(489, 410)
+position = Vector2(533, 305)
 coords = Vector2i(1, 2)
 initial_type = 2
 
 [node name="Tile2" parent="Tiles" unique_id=194563622 instance=ExtResource("2_6mid5")]
-position = Vector2(553, 346)
+position = Vector2(597, 241)
 coords = Vector2i(2, 1)
 initial_type = 5
 
 [node name="Tile3" parent="Tiles" unique_id=1242630503 instance=ExtResource("2_6mid5")]
-position = Vector2(553, 410)
+position = Vector2(597, 305)
 coords = Vector2i(2, 2)
 
 [node name="Tile4" parent="Tiles" unique_id=761095362 instance=ExtResource("2_6mid5")]
-position = Vector2(489, 346)
+position = Vector2(533, 241)
 coords = Vector2i(1, 1)
 initial_type = 3
 
 [node name="Entities" type="Node2D" parent="." unique_id=1891325880]
 
 [node name="Player" parent="Entities" unique_id=42957711 instance=ExtResource("2_h7pi5")]
-position = Vector2(489, 410)
+position = Vector2(533, 305)
