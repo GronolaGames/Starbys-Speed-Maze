@@ -12,9 +12,9 @@ extends Node2D
 @onready var stopwatches : Array = level.stopwatches
 
 var player_moved : bool
-var time_left : int = 60
+var time_left : int = 999
 var can_move : bool = true
-var curr_level : int = 0
+var curr_level : int = 12
 var displayed_level_name : int = 1
 var levels = [
 	load("res://levels/level1.tscn"),
@@ -29,7 +29,8 @@ var levels = [
 	load("res://levels/level9.tscn"),
 	load("res://levels/level9.tscn"),
 	load("res://levels/level9.tscn"),
-	load("res://levels/level10.tscn")
+	load("res://levels/level10.tscn"),
+	load("res://levels/level11.tscn")
 ]
 
 const MOON_BEE_COOLDOWN = 0.25
@@ -85,9 +86,8 @@ func _process(_delta: float) -> void:
 		check_bee_collision()
 		if player_moved:
 			for bee in bees:
-				if !bee.rebounded:
-					move_bee(bee)
-			check_bee_collision()
+				move_bee(bee)
+				check_bee_collision()
 			for stopwatch in stopwatches:
 				check_stopwatch_collision(stopwatch)
 
@@ -244,14 +244,6 @@ func move_bee(bee : Area2D) -> void:
 			bee.global_position = tile.global_position
 			tile_found = true
 			break
-		elif bee.coords == tile.coords && tile.curr_type == tile.Types.WALL:
-			bee.coords -= direction
-			change_bee_direction(bee)
-			if !bee.rebounded:
-				bee.rebounded = true
-				move_bee(bee)
-			elif bee.rebounded:
-				change_bee_direction(bee)
 	
 	if !tile_found:
 		bee.coords -= direction
@@ -261,7 +253,6 @@ func move_bee(bee : Area2D) -> void:
 			move_bee(bee)
 		else:
 			change_bee_direction(bee)
-	
 	bee.rebounded = false
 
 # Kills the player if they are on the same tile as the bee.
@@ -310,7 +301,6 @@ func check_stopwatch_collision(stopwatch : Area2D) -> void:
 # Moves all moon bees when the movement cooldown ends.
 func _on_moon_bee_timer_timeout() -> void:
 	for moon_bee in moon_bees:
-		if !moon_bee.rebounded:
-			move_bee(moon_bee)
+		move_bee(moon_bee)
 	moon_bee_timer.start(MOON_BEE_COOLDOWN)
 	check_bee_collision()
