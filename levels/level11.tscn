@@ -170,7 +170,6 @@ button_id = 1
 position = Vector2(444, 424)
 coords = Vector2i(3, 5)
 initial_type = 3
-button_id = 1
 
 [node name="Tile19" parent="Tiles" unique_id=1334034455 instance=ExtResource("1_b5umm")]
 position = Vector2(508, 424)
@@ -181,6 +180,7 @@ initial_type = 3
 position = Vector2(572, 424)
 coords = Vector2i(5, 5)
 initial_type = 3
+button_id = 1
 
 [node name="Tile21" parent="Tiles" unique_id=275543793 instance=ExtResource("1_b5umm")]
 position = Vector2(636, 424)

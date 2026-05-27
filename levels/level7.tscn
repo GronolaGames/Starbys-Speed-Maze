@@ -127,6 +127,7 @@ position = Vector2(501, 196)
 [node name="Stopwatch" parent="Entities" unique_id=1524572615 instance=ExtResource("5_nnkdi")]
 position = Vector2(629, 196)
 coords = Vector2i(5, 1)
+value = 10
 
 [node name="StarBee2" parent="Entities" unique_id=173160416 instance=ExtResource("4_nnkdi")]
 position = Vector2(693, 323)
