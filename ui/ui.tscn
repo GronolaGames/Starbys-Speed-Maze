@@ -2,6 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://dnmqomlqkqs2h" path="res://ui/hud.tscn" id="1_nb4k0"]
 [ext_resource type="Texture2D" uid="uid://38iu1x5usluu" path="res://assets/bg1.png" id="2_ks8t7"]
+[ext_resource type="Texture2D" uid="uid://ca3ufaoylpqla" path="res://assets/bg2.png" id="3_wl5ax"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tf0e0"]
+atlas = ExtResource("3_wl5ax")
+region = Rect2(0, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obcwv"]
+atlas = ExtResource("3_wl5ax")
+region = Rect2(1152, 0, 1152, 648)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wl5ax"]
 atlas = ExtResource("2_ks8t7")
@@ -15,13 +24,24 @@ region = Rect2(1152, 0, 1152, 648)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_tf0e0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obcwv")
+}],
+"loop": true,
+"name": &"FIELD",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_wl5ax")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vkava")
 }],
 "loop": true,
-"name": &"default",
+"name": &"MAZE",
 "speed": 5.0
 }]
 
@@ -35,5 +55,6 @@ y_sort_enabled = true
 position = Vector2(578, 324)
 scale = Vector2(1.0034722, 1)
 sprite_frames = SubResource("SpriteFrames_tf0e0")
-autoplay = "default"
-frame_progress = 0.6756576
+animation = &"MAZE"
+autoplay = "BG1"
+frame_progress = 0.4325468

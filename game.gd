@@ -1,10 +1,12 @@
 extends Node2D
+enum Backgrounds { MAZE, FIELD }
 
 @onready var level : Node2D = $Level
 @onready var seconds_timer : Timer = $SecondsTimer
 @onready var moon_bee_timer : Timer = $MoonBeeTimer
 @onready var timer_label = $UI/HUD/TimeLeft
-@onready var level_name_label = $UI/HUD/CenterContainer/LevelName
+@onready var level_name_label : Label = $UI/HUD/CenterContainer/LevelName
+@onready var background : AnimatedSprite2D = $UI/Background
 @onready var player : Area2D = level.player
 @onready var tiles : Array = level.tiles
 @onready var bees : Array = level.bees
@@ -15,6 +17,7 @@ var player_moved : bool
 var time_left : int = 60
 var can_move : bool = true
 var curr_level : int = 0
+var curr_bg : Backgrounds = Backgrounds.MAZE
 var displayed_level_name : int = 1
 var levels = [
 	load("res://levels/level1.tscn"),
@@ -106,22 +109,24 @@ func move_player(direction: Vector2i) -> void:
 		if selected_tile.coords == player.coords && selected_tile.curr_type != selected_tile.Types.WALL:
 			player.global_position = selected_tile.global_position
 			tile_found = true
-			if selected_tile.curr_type == selected_tile.Types.SPIKE:
-				player_moved = false
-				kill_player()
-			elif selected_tile.curr_type == selected_tile.Types.BUTTON:
-				selected_tile.curr_type = selected_tile.Types.PATH
-				disable_spikes(selected_tile.button_id)
-				update_tile_sprites()
-			elif selected_tile.curr_type == selected_tile.Types.END:
-				player_moved = false
-				curr_level += 1
-				if curr_level == levels.size():
-					curr_level = 0
-					displayed_level_name = 0
-				change_level()
+			match selected_tile.curr_type:
+				selected_tile.Types.SPIKE:
+					player_moved = false
+					kill_player()
+				selected_tile.Types.BUTTON:
+					selected_tile.curr_type = selected_tile.Types.PATH
+					disable_spikes(selected_tile.button_id)
+					update_tile_sprites()
+				selected_tile.Types.END:
+					player_moved = false
+					curr_level += 1
+					if curr_level == levels.size():
+						curr_level = 0
+						displayed_level_name = 0
+						change_background(Backgrounds.MAZE)
+					change_level()
 			break
-	
+
 	if !tile_found:
 		player.coords -= direction
 		player_moved = false
@@ -219,6 +224,13 @@ func change_level() -> void:
 		level_name_label.text = "Level " + str(displayed_level_name)
 		for num_question_marks in curr_level - 8:
 			level_name_label.text += "?"
+	
+	if displayed_level_name % 10 == 0:
+		match curr_bg:
+			Backgrounds.MAZE:
+				change_background(Backgrounds.FIELD)
+			Backgrounds.FIELD:
+				change_background(Backgrounds.MAZE)
 
 # Moves a bee's position based on its direction.
 func move_bee(bee : Area2D) -> void:
@@ -305,3 +317,13 @@ func _on_moon_bee_timer_timeout() -> void:
 		move_bee(moon_bee)
 	moon_bee_timer.start(MOON_BEE_COOLDOWN)
 	check_bee_collision()
+
+# Changes the animation of the background.
+func change_background(selected_bg : Backgrounds) -> void:
+	match selected_bg:
+		Backgrounds.MAZE:
+			curr_bg = Backgrounds.MAZE
+			background.play("MAZE")
+		Backgrounds.FIELD:
+			curr_bg = Backgrounds.MAZE
+			background.play("FIELD")
