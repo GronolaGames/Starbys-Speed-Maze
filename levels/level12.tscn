@@ -268,8 +268,8 @@ initial_coords = Vector2i(6, 1)
 initial_facing = 3
 
 [node name="MoonBee2" parent="Entities" unique_id=909824369 instance=ExtResource("4_uxcul")]
-position = Vector2(541, 505)
-initial_coords = Vector2i(6, 6)
+position = Vector2(541, 441)
+initial_coords = Vector2i(6, 5)
 initial_facing = 2
 
 [node name="StarBee" parent="Entities" unique_id=657725898 instance=ExtResource("5_oogc7")]
