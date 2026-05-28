@@ -7,15 +7,20 @@
 [node name="Game" type="Node2D" unique_id=1578149809]
 script = ExtResource("1_e2o6t")
 
-[node name="Level" parent="." unique_id=2110258308 instance=ExtResource("2_feb5d")]
-
 [node name="UI" parent="." unique_id=1992526457 instance=ExtResource("3_feb5d")]
+layer = -1
 
 [node name="CenterContainer" parent="UI/HUD" parent_id_path=PackedInt32Array(1992526457, 1843801429) index="1" unique_id=1281709721]
 offset_left = 520.0
 offset_top = 20.0
 offset_right = 687.0
 offset_bottom = 79.0
+
+[node name="Background" parent="UI" index="1" unique_id=484153176]
+z_index = -15
+
+[node name="Level" parent="." unique_id=2110258308 instance=ExtResource("2_feb5d")]
+z_index = 19
 
 [node name="SecondsTimer" type="Timer" parent="." unique_id=1834500172]
 

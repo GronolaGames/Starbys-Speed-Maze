@@ -1,7 +1,39 @@
 [gd_scene format=3 uid="uid://p186c26mnwi5"]
 
 [ext_resource type="PackedScene" uid="uid://dnmqomlqkqs2h" path="res://ui/hud.tscn" id="1_nb4k0"]
+[ext_resource type="Texture2D" uid="uid://38iu1x5usluu" path="res://assets/bg1.png" id="2_ks8t7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wl5ax"]
+atlas = ExtResource("2_ks8t7")
+region = Rect2(0, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkava"]
+atlas = ExtResource("2_ks8t7")
+region = Rect2(1152, 0, 1152, 648)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tf0e0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wl5ax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkava")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="UI" type="CanvasLayer" unique_id=1992526457]
 
 [node name="HUD" parent="." unique_id=1843801429 instance=ExtResource("1_nb4k0")]
+
+[node name="Background" type="AnimatedSprite2D" parent="." unique_id=484153176]
+z_index = -50
+y_sort_enabled = true
+position = Vector2(578, 324)
+scale = Vector2(1.0034722, 1)
+sprite_frames = SubResource("SpriteFrames_tf0e0")
+autoplay = "default"
+frame_progress = 0.6756576
