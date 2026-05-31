@@ -8,7 +8,6 @@
 [node name="Level" type="Node2D" unique_id=2110258308]
 script = ExtResource("1_b3oru")
 board_area = Vector2i(4, 1)
-level_name = "Level 1"
 
 [node name="Tiles" type="Node2D" parent="." unique_id=1670756469]
 
@@ -33,10 +32,7 @@ initial_type = 5
 [node name="Entities" type="Node2D" parent="." unique_id=781729888]
 
 [node name="Player" parent="Entities" unique_id=42957711 instance=ExtResource("3_61w3m")]
-position = Vector2(465, 295)
 
 [node name="ControlsTutorial" type="Sprite2D" parent="." unique_id=336976211]
 position = Vector2(563, 431)
 texture = ExtResource("4_ua5ty")
-
-[editable path="Entities/Player"]

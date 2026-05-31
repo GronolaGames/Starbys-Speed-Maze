@@ -185,9 +185,6 @@ initial_type = 1
 
 [node name="Entities" type="Node2D" parent="." unique_id=1627756677]
 
-[node name="Player" parent="Entities" unique_id=42957711 instance=ExtResource("3_o0wr3")]
-position = Vector2(395, 487)
-
 [node name="MoonBee" parent="Entities" unique_id=1468304318 instance=ExtResource("4_o0wr3")]
 position = Vector2(459, 423)
 initial_coords = Vector2i(3, 5)
@@ -230,3 +227,5 @@ initial_facing = 0
 [node name="StarBee4" parent="Entities" unique_id=841683661 instance=ExtResource("6_m2vi5")]
 position = Vector2(395, 167)
 initial_coords = Vector2i(2, 1)
+
+[node name="Player" parent="Entities" unique_id=42957711 instance=ExtResource("3_o0wr3")]

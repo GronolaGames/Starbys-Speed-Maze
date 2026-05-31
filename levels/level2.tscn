@@ -8,7 +8,6 @@
 [node name="Level2" type="Node2D" unique_id=133427534]
 script = ExtResource("1_pqqg8")
 board_area = Vector2i(9, 3)
-level_name = "Level 2"
 
 [node name="Tiles" type="Node2D" parent="." unique_id=1166935419]
 
@@ -130,9 +129,8 @@ coords = Vector2i(4, 3)
 
 [node name="Entities" type="Node2D" parent="." unique_id=1317763758]
 
-[node name="Player" parent="Entities" unique_id=42957711 instance=ExtResource("3_0srwa")]
-position = Vector2(305, 231)
-
 [node name="Stopwatch" parent="Entities" unique_id=1524572615 instance=ExtResource("4_v5uil")]
 position = Vector2(817, 231)
 coords = Vector2i(9, 1)
+
+[node name="Player" parent="Entities" unique_id=42957711 instance=ExtResource("3_0srwa")]
