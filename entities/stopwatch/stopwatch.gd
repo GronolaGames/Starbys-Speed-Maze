@@ -1,3 +1,4 @@
+@tool
 extends Area2D
 
 @onready var sprite : Sprite2D = $Sprite
@@ -6,3 +7,14 @@ extends Area2D
 @export var value : int = 5
 
 var collected : bool = false
+var textures = [
+	load("res://assets/timer.png"),
+	load("res://assets/timerstrong.png")
+]
+
+func _process(_delta: float) -> void:
+	if Engine.is_editor_hint():
+		if value >= 7:
+			sprite.texture = textures[1]
+		else:
+			sprite.texture = textures[0]

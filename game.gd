@@ -70,6 +70,8 @@ func _ready() -> void:
 		for stopwatch in stopwatches:
 			if stopwatch.coords == tile.coords:
 				stopwatch.global_position = tile.global_position
+			if stopwatch.value >= 7:
+				stopwatch.sprite.texture = stopwatch.textures[1]
 	timer_label.text = str(time_left)
 	seconds_timer.start(1)
 	moon_bee_timer.start(MOON_BEE_COOLDOWN)
@@ -198,6 +200,9 @@ func change_level() -> void:
 	bees = level.bees
 	moon_bees = level.moon_bees
 	stopwatches = level.stopwatches
+	for stopwatch in stopwatches:
+		if stopwatch.value >= 7:
+			stopwatch.sprite.texture = stopwatch.textures[1]
 	for tile in tiles:
 		tile.curr_type = tile.initial_type
 		if tile.curr_type == tile.Types.START:
