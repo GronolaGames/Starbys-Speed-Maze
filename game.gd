@@ -37,7 +37,8 @@ var levels = [
 	load("res://levels/level12.tscn"),
 	load("res://levels/level13.tscn"),
 	load("res://levels/level14.tscn"),
-	load("res://levels/level15.tscn")
+	load("res://levels/level15.tscn"),
+	load("res://levels/level16.tscn")
 ]
 
 const MOON_BEE_COOLDOWN = 0.35
@@ -232,6 +233,9 @@ func change_level() -> void:
 		level_name_label.text = "Level " + str(displayed_level_name)
 		for num_question_marks in curr_level - 8:
 			level_name_label.text += "?"
+	
+	if displayed_level_name == 15:
+		level_name_label.text = "Moral Dilemna."
 	
 	if displayed_level_name % 10 == 0:
 		match curr_bg:
