@@ -16,7 +16,7 @@ enum Backgrounds { MAZE, FIELD }
 var player_moved : bool
 var time_left : int = 60
 var can_move : bool = true
-var curr_level : int = 0
+var curr_level : int = 17
 var curr_bg : Backgrounds = Backgrounds.MAZE
 var displayed_level_name : int = 1
 var levels = [
@@ -115,6 +115,8 @@ func move_player(direction: Vector2i) -> void:
 		if selected_tile.coords == player.coords && selected_tile.curr_type != selected_tile.Types.WALL:
 			player.global_position = selected_tile.global_position
 			tile_found = true
+			if selected_tile.event != selected_tile.Events.NONE:
+				play_event_tile_event(selected_tile)
 			match selected_tile.curr_type:
 				selected_tile.Types.SPIKE:
 					player_moved = false
@@ -124,6 +126,7 @@ func move_player(direction: Vector2i) -> void:
 					disable_spikes(selected_tile.button_id)
 					update_tile_sprites()
 				selected_tile.Types.END:
+					check_bee_collision()
 					player_moved = false
 					curr_level += 1
 					if curr_level == levels.size():
@@ -339,3 +342,19 @@ func change_background(selected_bg : Backgrounds) -> void:
 		Backgrounds.FIELD:
 			curr_bg = Backgrounds.MAZE
 			background.play("FIELD")
+
+# Plays events if the player lands on a tile with an event attached. 
+func play_event_tile_event(selected_tile : Area2D):
+	match selected_tile.event:
+		selected_tile.Events.GOOD_ENDING:
+			for tile in tiles:
+				if tile.button_id == 3:
+					tile.curr_type = tile.Types.WALL
+			update_tile_sprites()
+			level_name_label.text = "Good Ending :D"
+		selected_tile.Events.BAD_ENDING:
+			for tile in tiles:
+				if tile.button_id == 2:
+					tile.curr_type = tile.Types.WALL
+			update_tile_sprites()
+			level_name_label.text = "Bad Ending :("
