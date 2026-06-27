@@ -142,7 +142,8 @@ initial_type = 3
 [node name="Tile27" parent="Tiles" unique_id=158514721 instance=ExtResource("2_sagll")]
 position = Vector2(418, 408)
 coords = Vector2i(4, 5)
-initial_type = 3
+initial_type = 4
+button_id = 2
 
 [node name="Tile28" parent="Tiles" unique_id=1360389902 instance=ExtResource("2_sagll")]
 position = Vector2(354, 536)
@@ -339,8 +340,7 @@ initial_type = 3
 [node name="Tile34" parent="Tiles" unique_id=1787506535 instance=ExtResource("2_sagll")]
 position = Vector2(354, 408)
 coords = Vector2i(3, 5)
-initial_type = 4
-button_id = 2
+initial_type = 3
 
 [node name="Tile35" parent="Tiles" unique_id=659660660 instance=ExtResource("2_sagll")]
 position = Vector2(290, 408)

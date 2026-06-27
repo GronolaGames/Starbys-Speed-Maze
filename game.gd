@@ -21,7 +21,7 @@ var player_moved : bool
 var player_just_died : bool
 var time_left : int = 60
 var can_move : bool = true
-var curr_level : int = 18
+var curr_level : int = 0
 var curr_bg : Backgrounds = Backgrounds.MAZE
 var displayed_level_name : int = 1
 var levels = [
@@ -41,9 +41,9 @@ var levels = [
 	load("res://levels/level11.tscn"),
 	load("res://levels/level12.tscn"),
 	load("res://levels/level13.tscn"),
-	load("res://levels/level14.tscn"),
-	load("res://levels/level15.tscn"),
 	load("res://levels/level16.tscn"),
+	load("res://levels/level15.tscn"),
+	load("res://levels/level14.tscn"),
 	load("res://levels/level17.tscn")
 ]
 
@@ -104,6 +104,9 @@ func _process(_delta: float) -> void:
 				check_bee_collision()
 			for stopwatch in stopwatches:
 				check_stopwatch_collision(stopwatch)
+	
+	if Input.is_action_just_pressed("reset"):
+		reset_game()
 
 # Attempts to move the player in their desired direction.
 func move_player(direction: Vector2i) -> void:
@@ -248,7 +251,7 @@ func change_level() -> void:
 		for num_question_marks in curr_level - 8:
 			level_name_label.text += "?"
 	
-	if displayed_level_name == 15:
+	if displayed_level_name == 13:
 		level_name_label.text = "Moral Dilemna."
 	
 	if displayed_level_name % 10 == 0:
@@ -384,3 +387,13 @@ func play_event_tile_event(selected_tile : Area2D):
 			seconds_timer.paused = false
 			moon_bee_timer.paused = false
 			selected_tile.event = selected_tile.Events.NONE
+
+func reset_game() -> void:
+	curr_level = 0
+	displayed_level_name = 0
+	time_left = 60
+	timer_label.text = str(time_left)
+	seconds_timer.stop()
+	seconds_timer.start(1)
+	change_level()
+	change_background(Backgrounds.MAZE)
