@@ -2,7 +2,7 @@
 extends Area2D
 
 enum Types { PATH, WALL, START, SPIKE, BUTTON, END }
-enum Events { NONE, GOOD_ENDING, BAD_ENDING }
+enum Events { NONE, GOOD_ENDING, BAD_ENDING, JUMPSCARE }
 
 @export var coords = Vector2i(0, 0)
 @export var initial_type : Types

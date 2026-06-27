@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://c6gp8rty7gost" path="res://game.gd" id="1_e2o6t"]
 [ext_resource type="PackedScene" uid="uid://b8vr4r6jtv0hn" path="res://levels/level1.tscn" id="2_feb5d"]
 [ext_resource type="PackedScene" uid="uid://p186c26mnwi5" path="res://ui/ui.tscn" id="3_feb5d"]
+[ext_resource type="AudioStream" uid="uid://bq4r2vcguupvg" path="res://assets/Move.wav" id="4_7jktm"]
+[ext_resource type="AudioStream" uid="uid://ci8eyrsuqysb" path="res://assets/Hurt.wav" id="5_ryrav"]
+[ext_resource type="AudioStream" uid="uid://c7rkydprj37r1" path="res://assets/Recharge.wav" id="6_ryrav"]
+[ext_resource type="AudioStream" uid="uid://dewwl2flio6mp" path="res://assets/ButtonPress.wav" id="7_eow3j"]
 
 [node name="Game" type="Node2D" unique_id=1578149809]
 script = ExtResource("1_e2o6t")
@@ -28,6 +32,20 @@ z_index = 19
 
 [node name="MoonBeeTimer" type="Timer" parent="." unique_id=1655271208]
 wait_time = 0.25
+
+[node name="MoveSFX" type="AudioStreamPlayer" parent="." unique_id=1591645351]
+stream = ExtResource("4_7jktm")
+volume_db = -5.0
+pitch_scale = 3.0
+
+[node name="HurtSFX" type="AudioStreamPlayer" parent="." unique_id=1985357486]
+stream = ExtResource("5_ryrav")
+
+[node name="TimerSFX" type="AudioStreamPlayer" parent="." unique_id=1684761483]
+stream = ExtResource("6_ryrav")
+
+[node name="ButtonSFX" type="AudioStreamPlayer" parent="." unique_id=298053569]
+stream = ExtResource("7_eow3j")
 
 [connection signal="timeout" from="SecondsTimer" to="." method="_on_seconds_timer_timeout"]
 [connection signal="timeout" from="MoonBeeTimer" to="." method="_on_moon_bee_timer_timeout"]

@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cplyak43ruon8" path="res://assets/No.png" id="8_iua1f"]
 [ext_resource type="Texture2D" uid="uid://ddt3fcypexkk7" path="res://assets/guards.png" id="9_0o7dn"]
 
-[node name="level16" type="Node2D" unique_id=683236915]
+[node name="Level" type="Node2D" unique_id=683236915]
 script = ExtResource("1_pa8sk")
 board_area = Vector2i(9, 7)
 

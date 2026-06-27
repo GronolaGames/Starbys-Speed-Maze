@@ -7,6 +7,10 @@ enum Backgrounds { MAZE, FIELD }
 @onready var timer_label = $UI/HUD/TimeLeft
 @onready var level_name_label : Label = $UI/HUD/CenterContainer/LevelName
 @onready var background : AnimatedSprite2D = $UI/Background
+@onready var move_sfx = $MoveSFX
+@onready var hurt_sfx = $HurtSFX
+@onready var timer_sfx = $TimerSFX
+@onready var button_sfx = $ButtonSFX
 @onready var player : Area2D = level.player
 @onready var tiles : Array = level.tiles
 @onready var bees : Array = level.bees
@@ -14,9 +18,10 @@ enum Backgrounds { MAZE, FIELD }
 @onready var stopwatches : Array = level.stopwatches
 
 var player_moved : bool
+var player_just_died : bool
 var time_left : int = 60
 var can_move : bool = true
-var curr_level : int = 17
+var curr_level : int = 18
 var curr_bg : Backgrounds = Backgrounds.MAZE
 var displayed_level_name : int = 1
 var levels = [
@@ -38,10 +43,9 @@ var levels = [
 	load("res://levels/level13.tscn"),
 	load("res://levels/level14.tscn"),
 	load("res://levels/level15.tscn"),
-	load("res://levels/level16.tscn")
+	load("res://levels/level16.tscn"),
+	load("res://levels/level17.tscn")
 ]
-
-const MOON_BEE_COOLDOWN = 0.35
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -75,7 +79,7 @@ func _ready() -> void:
 				stopwatch.sprite.texture = stopwatch.textures[1]
 	timer_label.text = str(time_left)
 	seconds_timer.start(1)
-	moon_bee_timer.start(MOON_BEE_COOLDOWN)
+	moon_bee_timer.start(level.moon_bee_cooldown)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -117,23 +121,28 @@ func move_player(direction: Vector2i) -> void:
 			tile_found = true
 			if selected_tile.event != selected_tile.Events.NONE:
 				play_event_tile_event(selected_tile)
+			move_sfx.play(0.0)
 			match selected_tile.curr_type:
 				selected_tile.Types.SPIKE:
 					player_moved = false
 					kill_player()
 				selected_tile.Types.BUTTON:
 					selected_tile.curr_type = selected_tile.Types.PATH
+					button_sfx.play(0.0)
 					disable_spikes(selected_tile.button_id)
 					update_tile_sprites()
 				selected_tile.Types.END:
 					check_bee_collision()
 					player_moved = false
-					curr_level += 1
-					if curr_level == levels.size():
-						curr_level = 0
-						displayed_level_name = 0
-						change_background(Backgrounds.MAZE)
-					change_level()
+					if player_just_died:
+						kill_player()
+					else:
+						curr_level += 1
+						if curr_level == levels.size():
+							curr_level = 0
+							displayed_level_name = 0
+							change_background(Backgrounds.MAZE)
+						change_level()
 			break
 
 	if !tile_found:
@@ -145,6 +154,7 @@ func kill_player() -> void:
 	player_moved = false
 	can_move = false
 	moon_bee_timer.stop()
+	hurt_sfx.play(0.0)
 	player.animation_player.play("hurt")
 	await player.animation_player.animation_finished
 	for tile in tiles:
@@ -178,7 +188,8 @@ func kill_player() -> void:
 			moon_bee.sprite.flip_h = false
 	update_tile_sprites()
 	can_move = true
-	moon_bee_timer.start(MOON_BEE_COOLDOWN)
+	player_just_died = false
+	moon_bee_timer.start(level.moon_bee_cooldown)
 
 # Updates tile sprites in the event of a type change.
 func update_tile_sprites() -> void:
@@ -287,9 +298,11 @@ func move_bee(bee : Area2D) -> void:
 func check_bee_collision() -> void:
 	for bee in bees:
 		if player.coords == bee.coords:
+			player_just_died = true
 			kill_player()
 	for moon_bee in moon_bees:
 		if player.coords == moon_bee.coords:
+			player_just_died = true
 			kill_player()
 
 # Changes the bee's direction to the opposite of what it is currently facing.
@@ -321,6 +334,7 @@ func check_stopwatch_collision(stopwatch : Area2D) -> void:
 	if player.coords == stopwatch.coords && !stopwatch.collected:
 		stopwatch.sprite.visible = false
 		stopwatch.collected = true
+		timer_sfx.play(0.0)
 		for second in stopwatch.value:
 			time_left += 1
 			timer_label.text = str(time_left)
@@ -330,7 +344,7 @@ func check_stopwatch_collision(stopwatch : Area2D) -> void:
 func _on_moon_bee_timer_timeout() -> void:
 	for moon_bee in moon_bees:
 		move_bee(moon_bee)
-	moon_bee_timer.start(MOON_BEE_COOLDOWN)
+	moon_bee_timer.start(level.moon_bee_cooldown)
 	check_bee_collision()
 
 # Changes the animation of the background.
@@ -358,3 +372,15 @@ func play_event_tile_event(selected_tile : Area2D):
 					tile.curr_type = tile.Types.WALL
 			update_tile_sprites()
 			level_name_label.text = "Bad Ending :("
+		selected_tile.Events.JUMPSCARE:
+			var jumpscare_scene : PackedScene = load("res://ui/jumpscare.tscn") 
+			var jumpscare = jumpscare_scene.instantiate()
+			can_move = false
+			seconds_timer.paused = true
+			moon_bee_timer.paused = true
+			level.add_child(jumpscare)
+			await jumpscare.audio.finished
+			can_move = true
+			seconds_timer.paused = false
+			moon_bee_timer.paused = false
+			selected_tile.event = selected_tile.Events.NONE

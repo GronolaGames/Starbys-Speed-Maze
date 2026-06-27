@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://yqtg3u41khe"]
+
+[ext_resource type="Texture2D" uid="uid://fml3dhkao0xi" path="res://assets/jumpscare.png" id="1_3gb7i"]
+[ext_resource type="Script" uid="uid://ctnli1h6f8xop" path="res://ui/jumpscare.gd" id="1_fmfbe"]
+[ext_resource type="AudioStream" uid="uid://befjlldnfyey4" path="res://assets/Jumpscare.wav" id="2_34xyt"]
+
+[node name="Jumpscare" type="Node" unique_id=733817841]
+script = ExtResource("1_fmfbe")
+
+[node name="Jumpscare" type="Sprite2D" parent="." unique_id=2021668912]
+z_index = 10
+y_sort_enabled = true
+position = Vector2(576, 324)
+texture = ExtResource("1_3gb7i")
+
+[node name="Audio" type="AudioStreamPlayer" parent="." unique_id=182290179]
+stream = ExtResource("2_34xyt")
+volume_db = 10.32
