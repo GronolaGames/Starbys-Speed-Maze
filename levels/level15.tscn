@@ -297,12 +297,12 @@ position = Vector2(289, 444)
 [node name="Stopwatch" parent="Entities" unique_id=1524572615 instance=ExtResource("4_ck5vp")]
 position = Vector2(416, 189)
 coords = Vector2i(3, 2)
-value = 10
+value = 12
 
 [node name="Stopwatch2" parent="Entities" unique_id=361432721 instance=ExtResource("4_ck5vp")]
 position = Vector2(672, 189)
 coords = Vector2i(7, 2)
-value = 10
+value = 12
 
 [node name="MoonBee" parent="Entities" unique_id=1468304318 instance=ExtResource("6_3045h")]
 position = Vector2(480, 573)

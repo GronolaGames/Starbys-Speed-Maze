@@ -75,8 +75,10 @@ func _ready() -> void:
 		for stopwatch in stopwatches:
 			if stopwatch.coords == tile.coords:
 				stopwatch.global_position = tile.global_position
-			if stopwatch.value >= 7:
+			if stopwatch.value >= 7 && stopwatch.value < 12:
 				stopwatch.sprite.texture = stopwatch.textures[1]
+			elif stopwatch.value >= 12:
+				stopwatch.sprite.texture = stopwatch.textures[2]
 	timer_label.text = str(time_left)
 	seconds_timer.start(1)
 	moon_bee_timer.start(level.moon_bee_cooldown)
@@ -142,10 +144,9 @@ func move_player(direction: Vector2i) -> void:
 					else:
 						curr_level += 1
 						if curr_level == levels.size():
-							curr_level = 0
-							displayed_level_name = 0
-							change_background(Backgrounds.MAZE)
-						change_level()
+							reset_game()
+						else:
+							change_level()
 			break
 
 	if !tile_found:
@@ -219,8 +220,10 @@ func change_level() -> void:
 	moon_bees = level.moon_bees
 	stopwatches = level.stopwatches
 	for stopwatch in stopwatches:
-		if stopwatch.value >= 7:
+		if stopwatch.value >= 7 && stopwatch.value < 12:
 			stopwatch.sprite.texture = stopwatch.textures[1]
+		elif stopwatch.value >= 12:
+			stopwatch.sprite.texture = stopwatch.textures[2]
 	for tile in tiles:
 		tile.curr_type = tile.initial_type
 		if tile.curr_type == tile.Types.START:
@@ -329,8 +332,7 @@ func _on_seconds_timer_timeout() -> void:
 	if time_left > 0:
 		seconds_timer.start(1)
 	else:
-		seconds_timer.stop()
-		print("Game Over!")
+		reset_game()
 
 # Determines whether or not the player has collected a stopwatch.
 func check_stopwatch_collision(stopwatch : Area2D) -> void:
@@ -388,6 +390,7 @@ func play_event_tile_event(selected_tile : Area2D):
 			moon_bee_timer.paused = false
 			selected_tile.event = selected_tile.Events.NONE
 
+# Resets the game and timer to their default values.
 func reset_game() -> void:
 	curr_level = 0
 	displayed_level_name = 0

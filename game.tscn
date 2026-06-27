@@ -35,7 +35,7 @@ wait_time = 0.25
 
 [node name="MoveSFX" type="AudioStreamPlayer" parent="." unique_id=1591645351]
 stream = ExtResource("4_7jktm")
-volume_db = -10.0
+volume_db = -20.0
 pitch_scale = 3.0
 
 [node name="HurtSFX" type="AudioStreamPlayer" parent="." unique_id=1985357486]
