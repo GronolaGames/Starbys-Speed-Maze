@@ -2,7 +2,6 @@ extends Node2D
 
 @export var board_area = Vector2i(0, 0)
 @export var moon_bee_cooldown : float = 0.35
-@export var is_final_level : bool = false
 
 @onready var player = $Entities/Player
 @onready var entities = $Entities

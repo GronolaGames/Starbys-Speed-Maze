@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bppxdulsdrd6c"]
+
+[ext_resource type="Texture2D" uid="uid://xl2rs4kkguai" path="res://assets/win_screen.png" id="1_7dp3f"]
+[ext_resource type="Script" uid="uid://0efrvhj5l2kl" path="res://ui/win_screen.gd" id="1_n3yoe"]
+[ext_resource type="FontFile" uid="uid://dg0rt6m676n2e" path="res://assets/ARCADECLASSIC.TTF" id="2_wex7o"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_riqys"]
+font = ExtResource("2_wex7o")
+font_size = 64
+
+[node name="WinScreen" type="Node" unique_id=1618061191 groups=["Menu"]]
+script = ExtResource("1_n3yoe")
+
+[node name="WinScreen" type="Sprite2D" parent="." unique_id=1437211414]
+z_index = 10
+y_sort_enabled = true
+position = Vector2(576, 324)
+texture = ExtResource("1_7dp3f")
+
+[node name="Score" type="Label" parent="." unique_id=1445453544]
+z_index = 11
+y_sort_enabled = true
+offset_left = 545.0
+offset_top = 304.0
+offset_right = 615.0
+offset_bottom = 369.0
+text = "60"
+label_settings = SubResource("LabelSettings_riqys")
+horizontal_alignment = 1

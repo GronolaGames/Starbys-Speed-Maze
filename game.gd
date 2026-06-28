@@ -33,14 +33,15 @@ var sound_volumes : Dictionary = {
 }
 var player_moved : bool
 var player_just_died : bool
+var menu_showing : bool = false
 var deaf_playthrough : bool = false
 var madeline_mode_enabled : bool = false
 var jumpscare_happening : bool = false
-var got_good_ending : bool = false
+var got_good_ending : bool = true
 var can_move : bool = true
 var held_direction : Vector2i = Vector2i.ZERO
 var time_left : int = 60
-var curr_level : int = 0
+var curr_level : int = 21
 var displayed_level_name : int = 1
 var curr_bg : Backgrounds = Backgrounds.MAZE
 var levels = [
@@ -113,7 +114,7 @@ func _process(_delta: float) -> void:
 	player_moved = false
 	direction = check_player_movement()
 
-	if direction != Vector2i.ZERO && !player_just_died && !jumpscare_happening:
+	if direction != Vector2i.ZERO && !player_just_died && !jumpscare_happening && !menu_showing:
 		move_player(direction)
 		check_bee_collision()
 		if player_moved:
@@ -148,7 +149,9 @@ func move_player(direction: Vector2i) -> void:
 	player_moved = true
 	
 	player.coords += direction
-	if player.coords.x > level.board_area.x || player.coords.y > level.board_area.y || player.coords <= Vector2i.ZERO:
+	if player.coords.x > level.board_area.x \
+	|| player.coords.y > level.board_area.y \
+	|| player.coords <= Vector2i.ZERO:
 		player_moved = false
 	
 	if player_just_died:
@@ -157,7 +160,8 @@ func move_player(direction: Vector2i) -> void:
 	
 	if player_moved:
 		for selected_tile in tiles:
-			if selected_tile.coords == player.coords && selected_tile.curr_type != selected_tile.Types.WALL:
+			if selected_tile.coords == player.coords \
+			&& selected_tile.curr_type != selected_tile.Types.WALL:
 				player.global_position = selected_tile.global_position
 				tile_found = true
 				if selected_tile.event != selected_tile.Events.NONE:
@@ -182,7 +186,7 @@ func move_player(direction: Vector2i) -> void:
 						else:
 							curr_level += 1
 							if curr_level == levels.size():
-								reset_game()
+								show_win_screen(time_left)
 							else:
 								change_level()
 				break
@@ -474,6 +478,7 @@ func reset_game() -> void:
 	seconds_timer.start(1)
 	change_level()
 	change_background(Backgrounds.MAZE)
+	hide_win_screen()
 	can_move = true
 	player_just_died = false
 
@@ -519,7 +524,7 @@ func check_player_movement() -> Vector2i:
 
 # Reset the movement cooldown for the player.
 func _on_madeline_timer_timeout() -> void:
-	if !player_just_died && !jumpscare_happening:
+	if !player_just_died && !jumpscare_happening && !menu_showing:
 		can_move = true
 
 # Updates the previously selected volume to the current one upon starting the slider drag.
@@ -541,3 +546,19 @@ func _on_volume_slider_value_changed(value) -> void:
 func _on_volume_slider_drag_ended(value_changed: bool) -> void:
 	if value_changed:
 		last_volume = sound_slider.value
+
+# Displays the win screen upon completing the final level.
+func show_win_screen(score : int) -> void:
+	var win_screen_scene : PackedScene = load("res://ui/win_screen.tscn")
+	var win_screen = win_screen_scene.instantiate()
+	menu_showing = true
+	seconds_timer.stop()
+	add_child(win_screen)
+	win_screen.score_label.text = str(score)
+
+# Hides the win screen upon resetting the game.
+func hide_win_screen() -> void:
+	var win_screen = get_tree().get_first_node_in_group("Menu")
+	menu_showing = false
+	if win_screen:
+		win_screen.queue_free()
