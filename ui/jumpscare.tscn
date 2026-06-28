@@ -15,4 +15,3 @@ texture = ExtResource("1_3gb7i")
 
 [node name="Audio" type="AudioStreamPlayer" parent="." unique_id=182290179]
 stream = ExtResource("2_34xyt")
-volume_db = -40.0

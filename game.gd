@@ -6,20 +6,32 @@ enum Backgrounds { MAZE, FIELD }
 @onready var moon_bee_timer : Timer = $MoonBeeTimer
 @onready var timer_label = $UI/HUD/TimeLeft
 @onready var level_name_label : Label = $UI/HUD/CenterContainer/LevelName
+@onready var sound_slider : HSlider = $UI/HUD/VolumeSlider
+@onready var sound_slider_label : Label = $UI/HUD/VolumeSlider/VolumeValue
+@onready var sounds : Dictionary = {
+	move_sfx = $Sounds/MoveSFX,
+	hurt_sfx = $Sounds/HurtSFX,
+	timer_sfx = $Sounds/TimerSFX,
+	button_sfx = $Sounds/ButtonSFX,
+}
 @onready var background : AnimatedSprite2D = $UI/Background
-@onready var move_sfx = $MoveSFX
-@onready var hurt_sfx = $HurtSFX
-@onready var timer_sfx = $TimerSFX
-@onready var button_sfx = $ButtonSFX
 @onready var madeline_timer = $MadelineTimer
 @onready var player : Area2D = level.player
 @onready var tiles : Array = level.tiles
 @onready var bees : Array = level.bees
 @onready var moon_bees : Array = level.moon_bees
 @onready var stopwatches : Array = level.stopwatches
+@onready var last_volume : float
+var sound_volumes : Dictionary = {
+	move_sfx = -20.0,
+	hurt_sfx = -10.0,
+	timer_sfx = -10.0,
+	button_sfx = -10.0,
+	jumpscare_sfx = -10.0
+}
 
 var player_moved : bool
-var deaf_playthrough : bool
+var deaf_playthrough : bool = false
 var madeline_mode_enabled : bool = false
 var player_just_died : bool
 var jumpscare_happening : bool = false
@@ -110,7 +122,14 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("reset"):
 		reset_game()
 	
-	if Input.is_action_just_pressed("toggle_mute"): deaf_playthrough = !deaf_playthrough
+	if Input.is_action_just_pressed("toggle_mute"):
+		deaf_playthrough = !deaf_playthrough
+		if deaf_playthrough:
+			last_volume = sound_slider.value
+			sound_slider.value = 0
+		else:
+			sound_slider.value = last_volume
+
 	if Input.is_action_just_pressed("toggle_controls"): madeline_mode_enabled = !madeline_mode_enabled
 
 # Attempts to move the player in their desired direction.
@@ -130,7 +149,7 @@ func move_player(direction: Vector2i) -> void:
 				if selected_tile.event != selected_tile.Events.NONE:
 					play_event_tile_event(selected_tile)
 				if !deaf_playthrough:
-					move_sfx.play(0.0)
+					sounds.move_sfx.play()
 				match selected_tile.curr_type:
 					selected_tile.Types.SPIKE:
 						player_moved = false
@@ -138,7 +157,7 @@ func move_player(direction: Vector2i) -> void:
 					selected_tile.Types.BUTTON:
 						selected_tile.curr_type = selected_tile.Types.PATH
 						if !deaf_playthrough:
-							button_sfx.play(0.0)
+							sounds.button_sfx.play()
 						disable_spikes(selected_tile.button_id)
 						update_tile_sprites()
 					selected_tile.Types.END:
@@ -165,7 +184,7 @@ func kill_player() -> void:
 	can_move = false
 	moon_bee_timer.stop()
 	if !deaf_playthrough:
-		hurt_sfx.play(0.0)
+		sounds.hurt_sfx.play()
 	player.animation_player.play("hurt")
 	await player.animation_player.animation_finished
 	for tile in tiles:
@@ -345,7 +364,7 @@ func check_stopwatch_collision(stopwatch : Area2D) -> void:
 		stopwatch.sprite.visible = false
 		stopwatch.collected = true
 		if !deaf_playthrough:
-			timer_sfx.play(0.0)
+			sounds.timer_sfx.play()
 		for second in stopwatch.value:
 			time_left += 1
 			timer_label.text = str(time_left)
@@ -394,6 +413,9 @@ func play_event_tile_event(selected_tile : Area2D):
 				jumpscare.mute_jumpscare = true
 			else:
 				jumpscare.mute_jumpscare = false
+			
+			jumpscare.volume = linear_to_db(sound_slider.value) + sound_volumes["jumpscare_sfx"]
+
 			level.add_child(jumpscare)
 			await jumpscare.audio.finished
 			can_move = true
@@ -459,3 +481,23 @@ func check_player_movement() -> Vector2i:
 func _on_madeline_timer_timeout() -> void:
 	if !player_just_died && !jumpscare_happening:
 		can_move = true
+
+func _on_volume_slider_drag_started() -> void:
+	last_volume = sound_slider.value
+
+func _on_volume_slider_value_changed(value) -> void:
+	if value == 0:
+		deaf_playthrough = true
+	else:
+		deaf_playthrough = false
+
+	sound_slider_label.text = str(snapped(value * 100, 1))
+	for sound_name in sounds:
+		sounds[sound_name].volume_db = linear_to_db(value) + sound_volumes[sound_name]
+		print(sounds[sound_name].volume_db)
+
+
+
+func _on_volume_slider_drag_ended(value_changed: bool) -> void:
+	if value_changed:
+		last_volume = sound_slider.value
