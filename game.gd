@@ -97,7 +97,7 @@ func _process(_delta: float) -> void:
 	player_moved = false
 	direction = check_player_movement()
 
-	if direction != Vector2i.ZERO && !player_just_died:
+	if direction != Vector2i.ZERO && !player_just_died && !jumpscare_happening:
 		move_player(direction)
 		check_bee_collision()
 		if player_moved:
@@ -107,7 +107,7 @@ func _process(_delta: float) -> void:
 			for stopwatch in stopwatches:
 				check_stopwatch_collision(stopwatch)
 	
-	if Input.is_action_just_pressed("reset"):
+	if Input.is_action_just_pressed("reset") && !jumpscare_happening:
 		reset_game()
 	
 	if Input.is_action_just_pressed("toggle_mute"): deaf_playthrough = !deaf_playthrough
