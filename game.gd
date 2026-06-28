@@ -14,6 +14,7 @@ enum Backgrounds { MAZE, FIELD }
 	timer_sfx = $Sounds/TimerSFX,
 	button_sfx = $Sounds/ButtonSFX,
 }
+@onready var control_scheme_label : Label = $UI/HUD/ControlSchemeLabel
 @onready var background : AnimatedSprite2D = $UI/Background
 @onready var madeline_timer = $MadelineTimer
 @onready var player : Area2D = level.player
@@ -22,6 +23,7 @@ enum Backgrounds { MAZE, FIELD }
 @onready var moon_bees : Array = level.moon_bees
 @onready var stopwatches : Array = level.stopwatches
 @onready var last_volume : float
+
 var sound_volumes : Dictionary = {
 	move_sfx = -20.0,
 	hurt_sfx = -10.0,
@@ -29,7 +31,6 @@ var sound_volumes : Dictionary = {
 	button_sfx = -10.0,
 	jumpscare_sfx = -10.0
 }
-
 var player_moved : bool
 var deaf_playthrough : bool = false
 var madeline_mode_enabled : bool = false
@@ -37,7 +38,7 @@ var player_just_died : bool
 var jumpscare_happening : bool = false
 var time_left : int = 60
 var can_move : bool = true
-var currently_moving : bool = false
+var held_direction : Vector2i = Vector2i.ZERO
 var curr_level : int = 0
 var curr_bg : Backgrounds = Backgrounds.MAZE
 var displayed_level_name : int = 1
@@ -65,7 +66,6 @@ var levels = [
 ]
 
 const MADELINE_MOVE_TIME : float = 0.15
-const TAP_MOVE_TIME : float = 0.1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -108,8 +108,8 @@ func _process(_delta: float) -> void:
 	var direction = Vector2i.ZERO
 	player_moved = false
 	direction = check_player_movement()
-	
-	if direction != Vector2i.ZERO:
+
+	if direction != Vector2i.ZERO && !player_just_died && !jumpscare_happening:
 		move_player(direction)
 		check_bee_collision()
 		if player_moved:
@@ -119,7 +119,7 @@ func _process(_delta: float) -> void:
 			for stopwatch in stopwatches:
 				check_stopwatch_collision(stopwatch)
 	
-	if Input.is_action_just_pressed("reset"):
+	if Input.is_action_just_pressed("reset") && !jumpscare_happening:
 		reset_game()
 	
 	if Input.is_action_just_pressed("toggle_mute"):
@@ -130,7 +130,13 @@ func _process(_delta: float) -> void:
 		else:
 			sound_slider.value = last_volume
 
-	if Input.is_action_just_pressed("toggle_controls"): madeline_mode_enabled = !madeline_mode_enabled
+	if Input.is_action_just_pressed("toggle_controls"):
+		if madeline_mode_enabled:
+			madeline_mode_enabled = false
+			control_scheme_label.text = "Control Scheme:\nTap"
+		else:
+			madeline_mode_enabled = true
+			control_scheme_label.text = "Control Scheme:\nHold"
 
 # Attempts to move the player in their desired direction.
 func move_player(direction: Vector2i) -> void:
@@ -140,6 +146,10 @@ func move_player(direction: Vector2i) -> void:
 	player.coords += direction
 	if player.coords.x > level.board_area.x || player.coords.y > level.board_area.y || player.coords <= Vector2i.ZERO:
 		player_moved = false
+	
+	if player_just_died:
+		player_moved = false
+		can_move = false
 	
 	if player_moved:
 		for selected_tile in tiles:
@@ -175,7 +185,6 @@ func move_player(direction: Vector2i) -> void:
 	if !tile_found:
 		player.coords -= direction
 		player_moved = false
-	print(player.coords)
 
 # Resets the player's position to the start of the current level.
 func kill_player() -> void:
@@ -384,7 +393,7 @@ func change_background(selected_bg : Backgrounds) -> void:
 			curr_bg = Backgrounds.MAZE
 			background.play("MAZE")
 		Backgrounds.FIELD:
-			curr_bg = Backgrounds.MAZE
+			curr_bg = Backgrounds.FIELD
 			background.play("FIELD")
 
 # Plays events if the player lands on a tile with an event attached. 
@@ -440,42 +449,43 @@ func reset_game() -> void:
 # Checks if the player has made a valid move.
 func check_player_movement() -> Vector2i:
 	var direction : Vector2i = Vector2i.ZERO
-	if madeline_mode_enabled:
-		if Input.is_action_just_released("move_left") || Input.is_action_just_released("move_right") || Input.is_action_just_released("move_up") || Input.is_action_just_released("move_down"):
-			currently_moving = false
-			madeline_timer.stop()
-			madeline_timer.emit_signal("timeout")
-		
-		if Input.is_action_pressed("move_left"): 
-			direction.x = -1
-			currently_moving = true
-		elif Input.is_action_pressed("move_right"): 
-			direction.x = 1
-			currently_moving = true
-		elif Input.is_action_pressed("move_up"): 
-			direction.y = -1
-			currently_moving = true
-		elif Input.is_action_pressed("move_down"): 
-			direction.y = 1
-			currently_moving = true
-		
-		if currently_moving && can_move:
-			can_move = false
-			madeline_timer.start(MADELINE_MOVE_TIME)
-		else:
-			direction = Vector2i.ZERO
-		
-
-	elif !madeline_mode_enabled && can_move:
-		if Input.is_action_just_pressed("move_left"): direction.x = -1
-		elif Input.is_action_just_pressed("move_right"): direction.x = 1
-		elif Input.is_action_just_pressed("move_up"): direction.y = -1
-		elif Input.is_action_just_pressed("move_down"): direction.y = 1
 	
-	if direction == Vector2i.ZERO && !currently_moving:
+	if Input.is_action_pressed("move_left"): 
+		direction = Vector2i.LEFT
+	elif Input.is_action_pressed("move_right"): 
+		direction = Vector2i.RIGHT
+	elif Input.is_action_pressed("move_up"): 
+		direction = Vector2i.UP
+	elif Input.is_action_pressed("move_down"): 
+		direction = Vector2i.DOWN
+	
+	if !madeline_mode_enabled && can_move:
+		if Input.is_action_just_pressed("move_left"): return Vector2i.LEFT
+		elif Input.is_action_just_pressed("move_right"): return Vector2i.RIGHT
+		elif Input.is_action_just_pressed("move_up"): return Vector2i.UP
+		elif Input.is_action_just_pressed("move_down"): return Vector2i.DOWN
+		return Vector2i.ZERO
+	
+	if direction == Vector2i.ZERO:
+		held_direction = Vector2i.ZERO
 		madeline_timer.stop()
-		madeline_timer.emit_signal("timeout")
-	return direction
+		if !player_just_died:
+			can_move = true
+		return Vector2i.ZERO
+	
+	if direction != held_direction:
+		held_direction = direction
+		can_move = false
+		madeline_timer.start(MADELINE_MOVE_TIME)
+		return direction
+	
+	if can_move:
+		can_move = false
+		madeline_timer.start(MADELINE_MOVE_TIME)
+		return held_direction
+	
+	return Vector2i.ZERO
+
 
 # Reset the movement cooldown for the player
 func _on_madeline_timer_timeout() -> void:
