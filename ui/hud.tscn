@@ -50,7 +50,6 @@ label_settings = SubResource("LabelSettings_rbyyf")
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-<<<<<<< HEAD
 [node name="VolumeSlider" type="HSlider" parent="." unique_id=103876957]
 layout_mode = 0
 offset_top = 618.0
