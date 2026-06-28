@@ -9,6 +9,7 @@
 [node name="Level" type="Node2D" unique_id=1455896992]
 script = ExtResource("1_ns7dn")
 board_area = Vector2i(8, 7)
+moon_bee_cooldown = 0.25
 
 [node name="Tiles" type="Node2D" parent="." unique_id=275542241]
 

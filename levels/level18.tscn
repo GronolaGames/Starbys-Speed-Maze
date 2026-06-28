@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://coij1qvinxy4p"]
+
+[ext_resource type="Script" uid="uid://gd0ct64dr58w" path="res://level.gd" id="1_6j7hd"]
+[ext_resource type="PackedScene" uid="uid://dypo7e4amohgi" path="res://entities/tile/tile.tscn" id="2_qsiuu"]
+[ext_resource type="PackedScene" uid="uid://trdoy4akkvil" path="res://entities/player/player.tscn" id="3_0jg26"]
+[ext_resource type="PackedScene" uid="uid://d287dx5lx1f5n" path="res://entities/moon_bee/moon_bee.tscn" id="4_wmygf"]
+[ext_resource type="PackedScene" uid="uid://cw2d51knik7hx" path="res://entities/bee/star_bee.tscn" id="5_qsiuu"]
+
+[node name="Level" type="Node2D" unique_id=572587867]
+script = ExtResource("1_6j7hd")
+board_area = Vector2i(7, 7)
+moon_bee_cooldown = 0.25
+
+[node name="Tiles" type="Node2D" parent="." unique_id=481835416]
+
+[node name="Tile" parent="Tiles" unique_id=410204673 instance=ExtResource("2_qsiuu")]
+position = Vector2(349, 334)
+coords = Vector2i(1, 4)
+initial_type = 2
+
+[node name="Tile27" parent="Tiles" unique_id=1996761680 instance=ExtResource("2_qsiuu")]
+position = Vector2(733, 334)
+coords = Vector2i(7, 4)
+initial_type = 4
+button_id = 1
+
+[node name="Tile2" parent="Tiles" unique_id=2029558926 instance=ExtResource("2_qsiuu")]
+position = Vector2(413, 462)
+coords = Vector2i(2, 6)
+
+[node name="Tile3" parent="Tiles" unique_id=738631443 instance=ExtResource("2_qsiuu")]
+position = Vector2(413, 334)
+coords = Vector2i(2, 4)
+
+[node name="Tile4" parent="Tiles" unique_id=1469859499 instance=ExtResource("2_qsiuu")]
+position = Vector2(413, 398)
+coords = Vector2i(2, 5)
+
+[node name="Tile5" parent="Tiles" unique_id=1018771252 instance=ExtResource("2_qsiuu")]
+position = Vector2(413, 270)
+coords = Vector2i(2, 3)
+
+[node name="Tile6" parent="Tiles" unique_id=745877687 instance=ExtResource("2_qsiuu")]
+position = Vector2(413, 206)
+coords = Vector2i(2, 2)
+
+[node name="Tile7" parent="Tiles" unique_id=150690849 instance=ExtResource("2_qsiuu")]
+position = Vector2(477, 462)
+coords = Vector2i(3, 6)
+
+[node name="Tile8" parent="Tiles" unique_id=889583998 instance=ExtResource("2_qsiuu")]
+position = Vector2(477, 334)
+coords = Vector2i(3, 4)
+initial_type = 3
+button_id = 1
+
+[node name="Tile9" parent="Tiles" unique_id=56439968 instance=ExtResource("2_qsiuu")]
+position = Vector2(477, 398)
+coords = Vector2i(3, 5)
+initial_type = 1
+
+[node name="Tile10" parent="Tiles" unique_id=1106708768 instance=ExtResource("2_qsiuu")]
+position = Vector2(477, 270)
+coords = Vector2i(3, 3)
+initial_type = 1
+
+[node name="Tile11" parent="Tiles" unique_id=1118859803 instance=ExtResource("2_qsiuu")]
+position = Vector2(477, 206)
+coords = Vector2i(3, 2)
+
+[node name="Tile12" parent="Tiles" unique_id=1606455422 instance=ExtResource("2_qsiuu")]
+position = Vector2(541, 462)
+coords = Vector2i(4, 6)
+
+[node name="Tile13" parent="Tiles" unique_id=1129815425 instance=ExtResource("2_qsiuu")]
+position = Vector2(541, 334)
+coords = Vector2i(4, 4)
+initial_type = 5
+
+[node name="Tile14" parent="Tiles" unique_id=327567215 instance=ExtResource("2_qsiuu")]
+position = Vector2(541, 398)
+coords = Vector2i(4, 5)
+initial_type = 3
+
+[node name="Tile15" parent="Tiles" unique_id=242694212 instance=ExtResource("2_qsiuu")]
+position = Vector2(541, 270)
+coords = Vector2i(4, 3)
+initial_type = 3
+
+[node name="Tile16" parent="Tiles" unique_id=1562401843 instance=ExtResource("2_qsiuu")]
+position = Vector2(541, 206)
+coords = Vector2i(4, 2)
+
+[node name="Tile28" parent="Tiles" unique_id=29555435 instance=ExtResource("2_qsiuu")]
+position = Vector2(541, 142)
+coords = Vector2i(4, 1)
+
+[node name="Tile29" parent="Tiles" unique_id=1345645453 instance=ExtResource("2_qsiuu")]
+position = Vector2(541, 526)
+coords = Vector2i(4, 7)
+
+[node name="Tile17" parent="Tiles" unique_id=2076476718 instance=ExtResource("2_qsiuu")]
+position = Vector2(605, 462)
+coords = Vector2i(5, 6)
+
+[node name="Tile18" parent="Tiles" unique_id=903004958 instance=ExtResource("2_qsiuu")]
+position = Vector2(605, 334)
+coords = Vector2i(5, 4)
+initial_type = 3
+
+[node name="Tile19" parent="Tiles" unique_id=767409916 instance=ExtResource("2_qsiuu")]
+position = Vector2(605, 398)
+coords = Vector2i(5, 5)
+initial_type = 1
+
+[node name="Tile20" parent="Tiles" unique_id=1278618622 instance=ExtResource("2_qsiuu")]
+position = Vector2(605, 270)
+coords = Vector2i(5, 3)
+initial_type = 1
+
+[node name="Tile21" parent="Tiles" unique_id=420272781 instance=ExtResource("2_qsiuu")]
+position = Vector2(605, 206)
+coords = Vector2i(5, 2)
+
+[node name="Tile22" parent="Tiles" unique_id=477078130 instance=ExtResource("2_qsiuu")]
+position = Vector2(669, 462)
+coords = Vector2i(6, 6)
+
+[node name="Tile23" parent="Tiles" unique_id=689754979 instance=ExtResource("2_qsiuu")]
+position = Vector2(669, 334)
+coords = Vector2i(6, 4)
+
+[node name="Tile24" parent="Tiles" unique_id=1720222394 instance=ExtResource("2_qsiuu")]
+position = Vector2(669, 398)
+coords = Vector2i(6, 5)
+
+[node name="Tile25" parent="Tiles" unique_id=1164151793 instance=ExtResource("2_qsiuu")]
+position = Vector2(669, 270)
+coords = Vector2i(6, 3)
+
+[node name="Tile26" parent="Tiles" unique_id=993472237 instance=ExtResource("2_qsiuu")]
+position = Vector2(669, 206)
+coords = Vector2i(6, 2)
+
+[node name="Entities" type="Node2D" parent="." unique_id=995092070]
+
+[node name="Player" parent="Entities" unique_id=42957711 instance=ExtResource("3_0jg26")]
+position = Vector2(349, 334)
+
+[node name="MoonBee" parent="Entities" unique_id=1468304318 instance=ExtResource("4_wmygf")]
+position = Vector2(413, 206)
+initial_coords = Vector2i(2, 2)
+
+[node name="MoonBee3" parent="Entities" unique_id=1245593606 instance=ExtResource("4_wmygf")]
+position = Vector2(669, 462)
+initial_coords = Vector2i(6, 6)
+initial_facing = 0
+
+[node name="StarBee" parent="Entities" unique_id=657725898 instance=ExtResource("5_qsiuu")]
+position = Vector2(541, 142)
+initial_coords = Vector2i(4, 1)
+initial_facing = 3
+
+[node name="StarBee2" parent="Entities" unique_id=967257119 instance=ExtResource("5_qsiuu")]
+position = Vector2(733, 334)
+initial_coords = Vector2i(7, 4)
+initial_facing = 0

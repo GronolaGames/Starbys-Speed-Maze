@@ -32,16 +32,17 @@ var sound_volumes : Dictionary = {
 	jumpscare_sfx = -10.0
 }
 var player_moved : bool
+var player_just_died : bool
 var deaf_playthrough : bool = false
 var madeline_mode_enabled : bool = false
-var player_just_died : bool
 var jumpscare_happening : bool = false
-var time_left : int = 60
+var got_good_ending : bool = false
 var can_move : bool = true
 var held_direction : Vector2i = Vector2i.ZERO
+var time_left : int = 60
 var curr_level : int = 0
-var curr_bg : Backgrounds = Backgrounds.MAZE
 var displayed_level_name : int = 1
+var curr_bg : Backgrounds = Backgrounds.MAZE
 var levels = [
 	load("res://levels/level1.tscn"),
 	load("res://levels/level2.tscn"),
@@ -62,7 +63,10 @@ var levels = [
 	load("res://levels/level16.tscn"),
 	load("res://levels/level15.tscn"),
 	load("res://levels/level14.tscn"),
-	load("res://levels/level17.tscn")
+	load("res://levels/level17.tscn"),
+	load("res://levels/level18.tscn"),
+	load("res://levels/level19.tscn"),
+	load("res://levels/level20.tscn")
 ]
 
 const MADELINE_MOVE_TIME : float = 0.15
@@ -405,6 +409,7 @@ func play_event_tile_event(selected_tile : Area2D):
 					tile.curr_type = tile.Types.WALL
 			update_tile_sprites()
 			level_name_label.text = "Good Ending :D"
+			got_good_ending = true
 		selected_tile.Events.BAD_ENDING:
 			for tile in tiles:
 				if tile.button_id == 2:
@@ -424,7 +429,6 @@ func play_event_tile_event(selected_tile : Area2D):
 				jumpscare.mute_jumpscare = false
 			
 			jumpscare.volume = linear_to_db(sound_slider.value) + sound_volumes["jumpscare_sfx"]
-
 			level.add_child(jumpscare)
 			await jumpscare.audio.finished
 			can_move = true
@@ -432,6 +436,33 @@ func play_event_tile_event(selected_tile : Area2D):
 			moon_bee_timer.paused = false
 			jumpscare_happening = false
 			selected_tile.event = selected_tile.Events.NONE
+		selected_tile.Events.SPAWN_BEES:
+			var moon_bee_scene : PackedScene = load("res://entities/moon_bee/moon_bee.tscn")
+			for tile in tiles:
+				if tile.button_id == 2:
+					var moon_bee = moon_bee_scene.instantiate()
+					moon_bee.initial_coords = tile.coords
+					moon_bee.initial_facing = moon_bee.directions.DOWN
+					moon_bee.global_position = tile.global_position
+					level.entities.add_child(moon_bee)
+				elif tile.button_id == 1 && !got_good_ending:
+					var moon_bee = moon_bee_scene.instantiate()
+					moon_bee.initial_coords = tile.coords
+					moon_bee.initial_facing = moon_bee.directions.UP
+					moon_bee.global_position = tile.global_position
+					level.entities.add_child(moon_bee)
+			level.moon_bees = get_tree().get_nodes_in_group("Moon Bee")
+			moon_bees = level.moon_bees
+			selected_tile.event = selected_tile.Events.NONE
+			selected_tile.initial_type = selected_tile.Types.PATH
+			level_name_label.text = "Final Boss!!!"
+			for moon_bee in moon_bees:
+				moon_bee.coords = moon_bee.initial_coords
+				moon_bee.facing = moon_bee.initial_facing
+				if moon_bee.facing == moon_bee.directions.LEFT:
+					moon_bee.sprite.flip_h = true
+				else:
+					moon_bee.sprite.flip_h = false
 
 # Resets the game and timer to their default values.
 func reset_game() -> void:
@@ -486,15 +517,16 @@ func check_player_movement() -> Vector2i:
 	
 	return Vector2i.ZERO
 
-
-# Reset the movement cooldown for the player
+# Reset the movement cooldown for the player.
 func _on_madeline_timer_timeout() -> void:
 	if !player_just_died && !jumpscare_happening:
 		can_move = true
 
+# Updates the previously selected volume to the current one upon starting the slider drag.
 func _on_volume_slider_drag_started() -> void:
 	last_volume = sound_slider.value
 
+# Updates the volume of all sound effects upon moving the volume slider.
 func _on_volume_slider_value_changed(value) -> void:
 	if value == 0:
 		deaf_playthrough = true
@@ -504,10 +536,8 @@ func _on_volume_slider_value_changed(value) -> void:
 	sound_slider_label.text = str(snapped(value * 100, 1))
 	for sound_name in sounds:
 		sounds[sound_name].volume_db = linear_to_db(value) + sound_volumes[sound_name]
-		print(sounds[sound_name].volume_db)
 
-
-
+# Updates the previously selected volume to the current one, if the value changed.
 func _on_volume_slider_drag_ended(value_changed: bool) -> void:
 	if value_changed:
 		last_volume = sound_slider.value
