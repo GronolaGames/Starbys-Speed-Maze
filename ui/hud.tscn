@@ -14,6 +14,12 @@ font_size = 32
 outline_size = 8
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_bhunq"]
+font = ExtResource("1_rbyyf")
+font_size = 24
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
 [node name="HUD" type="Control" unique_id=1843801429]
 layout_mode = 3
 anchors_preset = 0
@@ -43,3 +49,14 @@ text = "Level 1"
 label_settings = SubResource("LabelSettings_rbyyf")
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="ControlSchemeLabel" type="Label" parent="." unique_id=1811083579]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 555.0
+offset_right = 195.0
+offset_bottom = 635.0
+text = "Control Scheme:
+Tap"
+label_settings = SubResource("LabelSettings_bhunq")
+horizontal_alignment = 1
