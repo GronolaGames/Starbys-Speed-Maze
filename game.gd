@@ -22,8 +22,8 @@ enum Backgrounds { MAZE, FIELD }
 @onready var bees : Array = level.bees
 @onready var moon_bees : Array = level.moon_bees
 @onready var stopwatches : Array = level.stopwatches
-@onready var last_volume : float
 
+var last_volume : float
 var sound_volumes : Dictionary = {
 	move_sfx = -20.0,
 	hurt_sfx = -10.0,
@@ -129,7 +129,7 @@ func _process(_delta: float) -> void:
 			sound_slider.value = 0
 		else:
 			sound_slider.value = last_volume
-
+			
 	if Input.is_action_just_pressed("toggle_controls"):
 		if madeline_mode_enabled:
 			madeline_mode_enabled = false
