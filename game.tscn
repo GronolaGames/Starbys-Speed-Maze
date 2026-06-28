@@ -35,20 +35,27 @@ wait_time = 0.25
 
 [node name="MoveSFX" type="AudioStreamPlayer" parent="." unique_id=1591645351]
 stream = ExtResource("4_7jktm")
-volume_db = -20.0
+volume_db = -50.0
 pitch_scale = 3.0
 
 [node name="HurtSFX" type="AudioStreamPlayer" parent="." unique_id=1985357486]
 stream = ExtResource("5_ryrav")
+volume_db = -50.0
 
 [node name="TimerSFX" type="AudioStreamPlayer" parent="." unique_id=1684761483]
 stream = ExtResource("6_ryrav")
+volume_db = -30.0
 
 [node name="ButtonSFX" type="AudioStreamPlayer" parent="." unique_id=298053569]
 stream = ExtResource("7_eow3j")
+volume_db = -50.0
+
+[node name="MadelineTimer" type="Timer" parent="." unique_id=1310703811]
+wait_time = 0.35
 
 [connection signal="timeout" from="SecondsTimer" to="." method="_on_seconds_timer_timeout"]
 [connection signal="timeout" from="MoonBeeTimer" to="." method="_on_moon_bee_timer_timeout"]
+[connection signal="timeout" from="MadelineTimer" to="." method="_on_madeline_timer_timeout"]
 
 [editable path="UI"]
 [editable path="UI/HUD"]

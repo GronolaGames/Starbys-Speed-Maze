@@ -11,6 +11,7 @@ enum Backgrounds { MAZE, FIELD }
 @onready var hurt_sfx = $HurtSFX
 @onready var timer_sfx = $TimerSFX
 @onready var button_sfx = $ButtonSFX
+@onready var madeline_timer = $MadelineTimer
 @onready var player : Area2D = level.player
 @onready var tiles : Array = level.tiles
 @onready var bees : Array = level.bees
@@ -18,9 +19,13 @@ enum Backgrounds { MAZE, FIELD }
 @onready var stopwatches : Array = level.stopwatches
 
 var player_moved : bool
+var deaf_playthrough : bool
+var madeline_mode_enabled : bool = false
 var player_just_died : bool
+var jumpscare_happening : bool = false
 var time_left : int = 60
 var can_move : bool = true
+var currently_moving : bool = false
 var curr_level : int = 0
 var curr_bg : Backgrounds = Backgrounds.MAZE
 var displayed_level_name : int = 1
@@ -46,6 +51,9 @@ var levels = [
 	load("res://levels/level14.tscn"),
 	load("res://levels/level17.tscn")
 ]
+
+const MADELINE_MOVE_TIME : float = 0.15
+const TAP_MOVE_TIME : float = 0.1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -87,15 +95,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var direction = Vector2i.ZERO
 	player_moved = false
-	if can_move:
-		if Input.is_action_just_pressed("move_left"):
-			direction.x -= 1
-		elif Input.is_action_just_pressed("move_right"):
-			direction.x += 1
-		elif Input.is_action_just_pressed("move_up"):
-			direction.y -= 1
-		elif Input.is_action_just_pressed("move_down"):
-			direction.y += 1
+	direction = check_player_movement()
 	
 	if direction != Vector2i.ZERO:
 		move_player(direction)
@@ -109,6 +109,9 @@ func _process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("reset"):
 		reset_game()
+	
+	if Input.is_action_just_pressed("toggle_mute"): deaf_playthrough = !deaf_playthrough
+	if Input.is_action_just_pressed("toggle_controls"): madeline_mode_enabled = !madeline_mode_enabled
 
 # Attempts to move the player in their desired direction.
 func move_player(direction: Vector2i) -> void:
@@ -117,48 +120,52 @@ func move_player(direction: Vector2i) -> void:
 	
 	player.coords += direction
 	if player.coords.x > level.board_area.x || player.coords.y > level.board_area.y || player.coords <= Vector2i.ZERO:
-		player.coords -= direction
 		player_moved = false
 	
-	for selected_tile in tiles:
-		if selected_tile.coords == player.coords && selected_tile.curr_type != selected_tile.Types.WALL:
-			player.global_position = selected_tile.global_position
-			tile_found = true
-			if selected_tile.event != selected_tile.Events.NONE:
-				play_event_tile_event(selected_tile)
-			move_sfx.play(0.0)
-			match selected_tile.curr_type:
-				selected_tile.Types.SPIKE:
-					player_moved = false
-					kill_player()
-				selected_tile.Types.BUTTON:
-					selected_tile.curr_type = selected_tile.Types.PATH
-					button_sfx.play(0.0)
-					disable_spikes(selected_tile.button_id)
-					update_tile_sprites()
-				selected_tile.Types.END:
-					check_bee_collision()
-					player_moved = false
-					if player_just_died:
+	if player_moved:
+		for selected_tile in tiles:
+			if selected_tile.coords == player.coords && selected_tile.curr_type != selected_tile.Types.WALL:
+				player.global_position = selected_tile.global_position
+				tile_found = true
+				if selected_tile.event != selected_tile.Events.NONE:
+					play_event_tile_event(selected_tile)
+				if !deaf_playthrough:
+					move_sfx.play(0.0)
+				match selected_tile.curr_type:
+					selected_tile.Types.SPIKE:
+						player_moved = false
 						kill_player()
-					else:
-						curr_level += 1
-						if curr_level == levels.size():
-							reset_game()
+					selected_tile.Types.BUTTON:
+						selected_tile.curr_type = selected_tile.Types.PATH
+						if !deaf_playthrough:
+							button_sfx.play(0.0)
+						disable_spikes(selected_tile.button_id)
+						update_tile_sprites()
+					selected_tile.Types.END:
+						check_bee_collision()
+						player_moved = false
+						if player_just_died:
+							kill_player()
 						else:
-							change_level()
-			break
-
+							curr_level += 1
+							if curr_level == levels.size():
+								reset_game()
+							else:
+								change_level()
+				break
 	if !tile_found:
 		player.coords -= direction
 		player_moved = false
+	print(player.coords)
 
 # Resets the player's position to the start of the current level.
 func kill_player() -> void:
 	player_moved = false
+	player_just_died = true
 	can_move = false
 	moon_bee_timer.stop()
-	hurt_sfx.play(0.0)
+	if !deaf_playthrough:
+		hurt_sfx.play(0.0)
 	player.animation_player.play("hurt")
 	await player.animation_player.animation_finished
 	for tile in tiles:
@@ -304,11 +311,9 @@ func move_bee(bee : Area2D) -> void:
 func check_bee_collision() -> void:
 	for bee in bees:
 		if player.coords == bee.coords:
-			player_just_died = true
 			kill_player()
 	for moon_bee in moon_bees:
 		if player.coords == moon_bee.coords:
-			player_just_died = true
 			kill_player()
 
 # Changes the bee's direction to the opposite of what it is currently facing.
@@ -339,7 +344,8 @@ func check_stopwatch_collision(stopwatch : Area2D) -> void:
 	if player.coords == stopwatch.coords && !stopwatch.collected:
 		stopwatch.sprite.visible = false
 		stopwatch.collected = true
-		timer_sfx.play(0.0)
+		if !deaf_playthrough:
+			timer_sfx.play(0.0)
 		for second in stopwatch.value:
 			time_left += 1
 			timer_label.text = str(time_left)
@@ -381,13 +387,19 @@ func play_event_tile_event(selected_tile : Area2D):
 			var jumpscare_scene : PackedScene = load("res://ui/jumpscare.tscn") 
 			var jumpscare = jumpscare_scene.instantiate()
 			can_move = false
+			jumpscare_happening = true
 			seconds_timer.paused = true
 			moon_bee_timer.paused = true
+			if deaf_playthrough:
+				jumpscare.mute_jumpscare = true
+			else:
+				jumpscare.mute_jumpscare = false
 			level.add_child(jumpscare)
 			await jumpscare.audio.finished
 			can_move = true
 			seconds_timer.paused = false
 			moon_bee_timer.paused = false
+			jumpscare_happening = false
 			selected_tile.event = selected_tile.Events.NONE
 
 # Resets the game and timer to their default values.
@@ -400,3 +412,50 @@ func reset_game() -> void:
 	seconds_timer.start(1)
 	change_level()
 	change_background(Backgrounds.MAZE)
+	can_move = true
+	player_just_died = false
+
+# Checks if the player has made a valid move.
+func check_player_movement() -> Vector2i:
+	var direction : Vector2i = Vector2i.ZERO
+	if madeline_mode_enabled:
+		if Input.is_action_just_released("move_left") || Input.is_action_just_released("move_right") || Input.is_action_just_released("move_up") || Input.is_action_just_released("move_down"):
+			currently_moving = false
+			madeline_timer.stop()
+			madeline_timer.emit_signal("timeout")
+		
+		if Input.is_action_pressed("move_left"): 
+			direction.x = -1
+			currently_moving = true
+		elif Input.is_action_pressed("move_right"): 
+			direction.x = 1
+			currently_moving = true
+		elif Input.is_action_pressed("move_up"): 
+			direction.y = -1
+			currently_moving = true
+		elif Input.is_action_pressed("move_down"): 
+			direction.y = 1
+			currently_moving = true
+		
+		if currently_moving && can_move:
+			can_move = false
+			madeline_timer.start(MADELINE_MOVE_TIME)
+		else:
+			direction = Vector2i.ZERO
+		
+
+	elif !madeline_mode_enabled && can_move:
+		if Input.is_action_just_pressed("move_left"): direction.x = -1
+		elif Input.is_action_just_pressed("move_right"): direction.x = 1
+		elif Input.is_action_just_pressed("move_up"): direction.y = -1
+		elif Input.is_action_just_pressed("move_down"): direction.y = 1
+	
+	if direction == Vector2i.ZERO && !currently_moving:
+		madeline_timer.stop()
+		madeline_timer.emit_signal("timeout")
+	return direction
+
+# Reset the movement cooldown for the player
+func _on_madeline_timer_timeout() -> void:
+	if !player_just_died && !jumpscare_happening:
+		can_move = true

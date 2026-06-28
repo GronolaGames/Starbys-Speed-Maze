@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://gd0ct64dr58w" path="res://level.gd" id="1_b3oru"]
 [ext_resource type="PackedScene" uid="uid://dypo7e4amohgi" path="res://entities/tile/tile.tscn" id="2_ua5ty"]
 [ext_resource type="PackedScene" uid="uid://trdoy4akkvil" path="res://entities/player/player.tscn" id="3_61w3m"]
+[ext_resource type="Texture2D" uid="uid://c46jcfjp5byod" path="res://assets/reset.png" id="4_pdpul"]
 [ext_resource type="Texture2D" uid="uid://cmj2yjj6kae5y" path="res://assets/tutorial_placeholder.png" id="4_ua5ty"]
+[ext_resource type="Texture2D" uid="uid://bc371q3qgaq12" path="res://assets/mute.png" id="6_8hd6v"]
 
 [node name="Level" type="Node2D" unique_id=2110258308]
 script = ExtResource("1_b3oru")
@@ -32,7 +34,18 @@ initial_type = 5
 [node name="Entities" type="Node2D" parent="." unique_id=781729888]
 
 [node name="Player" parent="Entities" unique_id=42957711 instance=ExtResource("3_61w3m")]
+position = Vector2(465, 295)
+
+[node name="Reset" type="Sprite2D" parent="Entities" unique_id=1272074470]
+position = Vector2(829, 293)
+scale = Vector2(0.5703125, 0.5042553)
+texture = ExtResource("4_pdpul")
 
 [node name="ControlsTutorial" type="Sprite2D" parent="." unique_id=336976211]
 position = Vector2(563, 431)
 texture = ExtResource("4_ua5ty")
+
+[node name="Mute" type="Sprite2D" parent="." unique_id=740535443]
+position = Vector2(252, 289)
+scale = Vector2(0.60546875, 0.4574468)
+texture = ExtResource("6_8hd6v")
