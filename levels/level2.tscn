@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dypo7e4amohgi" path="res://entities/tile/tile.tscn" id="2_0srwa"]
 [ext_resource type="PackedScene" uid="uid://trdoy4akkvil" path="res://entities/player/player.tscn" id="3_0srwa"]
 [ext_resource type="PackedScene" uid="uid://don8hem3rb03q" path="res://entities/stopwatch/stopwatch.tscn" id="4_v5uil"]
+[ext_resource type="Texture2D" uid="uid://df67og2ixfx38" path="res://assets/ControlScheme.png" id="5_g1dg4"]
 
 [node name="Level2" type="Node2D" unique_id=133427534]
 script = ExtResource("1_pqqg8")
@@ -134,3 +135,8 @@ position = Vector2(817, 231)
 coords = Vector2i(9, 1)
 
 [node name="Player" parent="Entities" unique_id=42957711 instance=ExtResource("3_0srwa")]
+
+[node name="ControlScheme" type="Sprite2D" parent="." unique_id=742312377]
+position = Vector2(159, 473.99997)
+scale = Vector2(0.53125, 0.5170213)
+texture = ExtResource("5_g1dg4")
