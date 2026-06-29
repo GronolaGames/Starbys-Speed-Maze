@@ -5,7 +5,7 @@ enum Backgrounds { MAZE, FIELD }
 @onready var seconds_timer : Timer = $SecondsTimer
 @onready var moon_bee_timer : Timer = $MoonBeeTimer
 @onready var timer_label = $UI/HUD/TimeLeft
-@onready var level_name_label : Label = $UI/HUD/CenterContainer/LevelName
+@onready var level_name_label : Label = $UI/HUD/LevelName
 @onready var sound_slider : HSlider = $UI/HUD/VolumeSlider
 @onready var sound_slider_label : Label = $UI/HUD/VolumeSlider/VolumeValue
 @onready var sounds : Dictionary = {
@@ -39,6 +39,7 @@ var madeline_mode_enabled : bool = false
 var jumpscare_happening : bool = false
 var got_good_ending : bool = false
 var can_move : bool = true
+var beat_game : bool = false
 var held_direction : Vector2i = Vector2i.ZERO
 var time_left : int = 60
 var curr_level : int = 0
@@ -305,6 +306,9 @@ func change_level() -> void:
 				change_background(Backgrounds.FIELD)
 			Backgrounds.FIELD:
 				change_background(Backgrounds.MAZE)
+	
+	if beat_game:
+		player.sprite.texture = load("res://assets/biblically_accurate_pixel_starby.png")
 
 # Moves a bee's position based on its direction.
 func move_bee(bee : Area2D) -> void:
@@ -480,6 +484,8 @@ func reset_game() -> void:
 	hide_screens()
 	can_move = true
 	player_just_died = false
+	if beat_game:
+		player.sprite.texture = load("res://assets/biblically_accurate_pixel_starby.png")
 
 # Checks if the player has made a valid move.
 func check_player_movement() -> Vector2i:
@@ -551,6 +557,7 @@ func show_win_screen(score : int) -> void:
 	var win_screen_scene : PackedScene = load("res://ui/win_screen.tscn")
 	var win_screen = win_screen_scene.instantiate()
 	menu_showing = true
+	beat_game = true
 	seconds_timer.stop()
 	add_child(win_screen)
 	win_screen.score_label.text = str(score)

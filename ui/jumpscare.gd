@@ -8,7 +8,6 @@ func _ready() -> void:
 	if mute_jumpscare:
 		audio.volume_db = -1000.0
 	audio.volume_db = volume
-	print(volume)
 	audio.play()
 	await audio.finished
 	queue_free()
