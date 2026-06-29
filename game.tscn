@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://ci8eyrsuqysb" path="res://assets/Hurt.wav" id="5_ryrav"]
 [ext_resource type="AudioStream" uid="uid://c7rkydprj37r1" path="res://assets/Recharge.wav" id="6_ryrav"]
 [ext_resource type="AudioStream" uid="uid://dewwl2flio6mp" path="res://assets/ButtonPress.wav" id="7_eow3j"]
+[ext_resource type="PackedScene" uid="uid://dhyqquk5dg3cx" path="res://ui/title_screen.tscn" id="8_j5wjh"]
 
 [node name="Game" type="Node2D" unique_id=1578149809]
 script = ExtResource("1_e2o6t")
@@ -54,6 +55,8 @@ volume_db = -10.0
 [node name="ButtonSFX" type="AudioStreamPlayer" parent="Sounds" unique_id=298053569]
 stream = ExtResource("7_eow3j")
 volume_db = -10.0
+
+[node name="TitleScreen" parent="." unique_id=377518216 instance=ExtResource("8_j5wjh")]
 
 [connection signal="drag_ended" from="UI/HUD/VolumeSlider" to="." method="_on_volume_slider_drag_ended"]
 [connection signal="drag_started" from="UI/HUD/VolumeSlider" to="." method="_on_volume_slider_drag_started"]

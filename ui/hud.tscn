@@ -14,6 +14,12 @@ font_size = 32
 outline_size = 8
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_riqys"]
+font = ExtResource("1_rbyyf")
+font_size = 24
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_bhunq"]
 font = ExtResource("1_rbyyf")
 font_size = 24
@@ -52,9 +58,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="VolumeSlider" type="HSlider" parent="." unique_id=103876957]
 layout_mode = 0
-offset_left = 808.0
+offset_left = 809.0
 offset_top = 41.0
-offset_right = 1048.0
+offset_right = 1049.0
 offset_bottom = 57.0
 focus_mode = 0
 max_value = 1.0
@@ -70,6 +76,15 @@ offset_right = 291.0
 offset_bottom = 25.0
 text = "100"
 label_settings = SubResource("LabelSettings_rbyyf")
+
+[node name="Label" type="Label" parent="VolumeSlider" unique_id=479005861]
+layout_mode = 0
+offset_left = -91.0
+offset_top = -11.0
+offset_right = 20.0
+offset_bottom = 22.0
+text = "Volume:"
+label_settings = SubResource("LabelSettings_riqys")
 
 [node name="ControlSchemeLabel" type="Label" parent="." unique_id=1811083579]
 layout_mode = 0

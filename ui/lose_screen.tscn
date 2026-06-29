@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bawb1hqjnqqpc"]
+
+[ext_resource type="Texture2D" uid="uid://dxk74t2j0xe2v" path="res://assets/GameOver.png" id="1_ehrbl"]
+
+[node name="GameOver" type="Node" unique_id=656297087 groups=["Menu"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=889007212]
+position = Vector2(576, 324)
+texture = ExtResource("1_ehrbl")

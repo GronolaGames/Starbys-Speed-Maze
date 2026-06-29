@@ -33,15 +33,15 @@ var sound_volumes : Dictionary = {
 }
 var player_moved : bool
 var player_just_died : bool
-var menu_showing : bool = false
+var menu_showing : bool = true
 var deaf_playthrough : bool = false
 var madeline_mode_enabled : bool = false
 var jumpscare_happening : bool = false
-var got_good_ending : bool = true
+var got_good_ending : bool = false
 var can_move : bool = true
 var held_direction : Vector2i = Vector2i.ZERO
 var time_left : int = 60
-var curr_level : int = 21
+var curr_level : int = 0
 var displayed_level_name : int = 1
 var curr_bg : Backgrounds = Backgrounds.MAZE
 var levels = [
@@ -105,7 +105,6 @@ func _ready() -> void:
 			elif stopwatch.value >= 12:
 				stopwatch.sprite.texture = stopwatch.textures[2]
 	timer_label.text = str(time_left)
-	seconds_timer.start(1)
 	moon_bee_timer.start(level.moon_bee_cooldown)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -373,7 +372,7 @@ func _on_seconds_timer_timeout() -> void:
 	if time_left > 0:
 		seconds_timer.start(1)
 	else:
-		reset_game()
+		show_lose_screen()
 
 # Determines whether or not the player has collected a stopwatch.
 func check_stopwatch_collision(stopwatch : Area2D) -> void:
@@ -478,7 +477,7 @@ func reset_game() -> void:
 	seconds_timer.start(1)
 	change_level()
 	change_background(Backgrounds.MAZE)
-	hide_win_screen()
+	hide_screens()
 	can_move = true
 	player_just_died = false
 
@@ -556,9 +555,17 @@ func show_win_screen(score : int) -> void:
 	add_child(win_screen)
 	win_screen.score_label.text = str(score)
 
-# Hides the win screen upon resetting the game.
-func hide_win_screen() -> void:
-	var win_screen = get_tree().get_first_node_in_group("Menu")
+# Displays the lose screen upon running out of time.
+func show_lose_screen() -> void:
+	var win_screen_scene : PackedScene = load("res://ui/lose_screen.tscn")
+	var win_screen = win_screen_scene.instantiate()
+	menu_showing = true
+	seconds_timer.stop()
+	add_child(win_screen)
+
+# Hides popup screens upon resetting the game.
+func hide_screens() -> void:
+	var screens = get_tree().get_nodes_in_group("Menu")
 	menu_showing = false
-	if win_screen:
-		win_screen.queue_free()
+	for screen in screens:
+		screen.queue_free()

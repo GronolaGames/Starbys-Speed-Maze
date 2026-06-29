@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dhyqquk5dg3cx"]
+
+[ext_resource type="Texture2D" uid="uid://127e4gu4opr4" path="res://assets/TitleScreen.png" id="1_7xhpk"]
+
+[node name="TitleScreen" type="Node" unique_id=377518216 groups=["Menu"]]
+
+[node name="TitleScreen" type="Sprite2D" parent="." unique_id=744834072]
+z_index = 100
+y_sort_enabled = true
+position = Vector2(576, 324)
+texture = ExtResource("1_7xhpk")
