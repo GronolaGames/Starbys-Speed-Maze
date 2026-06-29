@@ -486,6 +486,7 @@ func reset_game() -> void:
 	hide_screens()
 	can_move = true
 	player_just_died = false
+	got_good_ending = false
 	if beat_game:
 		player.sprite.texture = load("res://assets/biblically_accurate_pixel_starby.png")
 
