@@ -5,5 +5,7 @@
 [node name="GameOver" type="Node" unique_id=656297087 groups=["Menu"]]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=889007212]
+z_index = 10
+y_sort_enabled = true
 position = Vector2(576, 324)
 texture = ExtResource("1_ehrbl")

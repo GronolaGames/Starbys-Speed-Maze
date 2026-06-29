@@ -261,6 +261,8 @@ func change_level() -> void:
 	tiles = level.tiles
 	bees = level.bees
 	moon_bees = level.moon_bees
+	moon_bee_timer.stop()
+	moon_bee_timer.start(level.moon_bee_cooldown)
 	stopwatches = level.stopwatches
 	for stopwatch in stopwatches:
 		if stopwatch.value >= 7 && stopwatch.value < 12:
@@ -564,11 +566,12 @@ func show_win_screen(score : int) -> void:
 
 # Displays the lose screen upon running out of time.
 func show_lose_screen() -> void:
-	var win_screen_scene : PackedScene = load("res://ui/lose_screen.tscn")
-	var win_screen = win_screen_scene.instantiate()
+	var lose_screen_scene : PackedScene = load("res://ui/lose_screen.tscn")
+	var lose_screen = lose_screen_scene.instantiate()
 	menu_showing = true
 	seconds_timer.stop()
-	add_child(win_screen)
+	moon_bee_timer.stop()
+	add_child(lose_screen)
 
 # Hides popup screens upon resetting the game.
 func hide_screens() -> void:
