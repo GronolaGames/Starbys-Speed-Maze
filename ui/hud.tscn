@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dnmqomlqkqs2h"]
 
-[ext_resource type="FontFile" uid="uid://dg0rt6m676n2e" path="res://assets/ARCADECLASSIC.TTF" id="1_rbyyf"]
+[ext_resource type="FontFile" uid="uid://f5npakjq6g0e" path="res://assets/moreperfectdosvga.ttf" id="1_rbyyf"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_276te"]
 font = ExtResource("1_rbyyf")
@@ -65,10 +65,10 @@ label_settings = SubResource("LabelSettings_rbyyf")
 
 [node name="Label" type="Label" parent="VolumeSlider" unique_id=479005861]
 layout_mode = 0
-offset_left = -91.0
-offset_top = -11.0
-offset_right = 20.0
-offset_bottom = 22.0
+offset_left = -100.0
+offset_top = -3.0
+offset_right = 11.0
+offset_bottom = 30.0
 text = "Volume:"
 label_settings = SubResource("LabelSettings_riqys")
 

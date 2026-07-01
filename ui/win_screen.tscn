@@ -2,10 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://xl2rs4kkguai" path="res://assets/win_screen.png" id="1_7dp3f"]
 [ext_resource type="Script" uid="uid://0efrvhj5l2kl" path="res://ui/win_screen.gd" id="1_n3yoe"]
-[ext_resource type="FontFile" uid="uid://dg0rt6m676n2e" path="res://assets/ARCADECLASSIC.TTF" id="2_wex7o"]
+[ext_resource type="FontFile" uid="uid://f5npakjq6g0e" path="res://assets/moreperfectdosvga.ttf" id="3_n3yoe"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_riqys"]
-font = ExtResource("2_wex7o")
+font = ExtResource("3_n3yoe")
 font_size = 64
 
 [node name="WinScreen" type="Node" unique_id=1618061191 groups=["Menu"]]
