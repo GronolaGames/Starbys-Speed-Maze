@@ -33,6 +33,7 @@ var sound_volumes : Dictionary = {
 }
 var player_moved : bool
 var player_just_died : bool
+var paused: bool = false
 var menu_showing : bool = true
 var deaf_playthrough : bool = false
 var madeline_mode_enabled : bool = false
@@ -126,7 +127,7 @@ func _process(_delta: float) -> void:
 			for stopwatch in stopwatches:
 				check_stopwatch_collision(stopwatch)
 	
-	if Input.is_action_just_pressed("reset") && !jumpscare_happening:
+	if Input.is_action_just_pressed("reset") && !jumpscare_happening && !paused:
 		reset_game()
 	
 	if Input.is_action_just_pressed("toggle_mute"):
@@ -144,6 +145,14 @@ func _process(_delta: float) -> void:
 		else:
 			madeline_mode_enabled = true
 			control_scheme_label.text = "Control Scheme:\nHold"
+	
+	if Input.is_action_just_pressed("toggle_pause"):
+		if !paused and !menu_showing:
+			paused = true
+			show_pause_screen()
+		else:
+			paused = false
+			try_hide_pause_screen()
 
 # Attempts to move the player in their desired direction.
 func move_player(direction: Vector2i) -> void:
@@ -578,6 +587,27 @@ func show_win_screen(score : int) -> void:
 	seconds_timer.stop()
 	add_child(win_screen)
 	win_screen.score_label.text = str(score)
+
+# Displays the pause screen upon pressing the ESC key.
+func show_pause_screen() -> void:
+	var pause_screen_scene : PackedScene = load("res://ui/pause_screen.tscn")
+	var pause_screen = pause_screen_scene.instantiate()
+	menu_showing = true
+	can_move = false
+	seconds_timer.paused = true
+	moon_bee_timer.paused = true
+	madeline_timer.paused = true
+	add_child(pause_screen)
+
+# Hides the pause screen upon unpausing.
+func try_hide_pause_screen() -> void:
+	var pause_screen = get_tree().root.find_child("PauseScreen", true, false)
+	if pause_screen:
+		pause_screen.queue_free()
+		menu_showing = false
+		seconds_timer.paused = false
+		moon_bee_timer.paused = false
+		madeline_timer.paused = false
 
 # Displays the lose screen upon running out of time.
 func show_lose_screen() -> void:

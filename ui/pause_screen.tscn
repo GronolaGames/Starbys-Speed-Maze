@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dra8qp58m6jap"]
+
+[ext_resource type="Texture2D" uid="uid://b3css34m0qp3b" path="res://assets/PauseScreenPlaceholder.png" id="1_qfm4t"]
+
+[node name="PauseScreen" type="Node" unique_id=1550521465 groups=["Menu"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=383008686]
+z_index = 100
+position = Vector2(577, 316)
+texture = ExtResource("1_qfm4t")
