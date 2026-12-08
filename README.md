@@ -23,7 +23,7 @@ custom assets.
 ### Setup
 Step #1: Download the source code for the project.
 
-Step #2: Open Godot 4.6.2 and click "Import".
+Step #2: Open Godot 4.7.2 and click "Import".
 
 Step #3: Locate the file "project.godot" and select it. This will allow you to access the project file itself.
 
