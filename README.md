@@ -12,12 +12,18 @@ Each maze will challenge the player with different and unique gimmicks. For exam
 - Spikes, which kill the player on contact, and
 - Buttons, which can disable specified spikes and walls.
 
-This project was made open-source to allow anyone to make whatever custom content they want for it. Custom content
-should be fairly easy to implement, and so feel free to customize it to your will!
+## What challenge in the industry does this project address?
+The game development industry is a hard industry for newcomers to break into. A lot of new developers struggle with the time commitment
+that comes with making a game alongside one key common issue: scope creep. Because of these challenges, it can be hard to add projects
+to a personal portfolio; a requirement for game developers seeking jobs. Because of this, we have decided to make this project completely
+open-source. Anyone of any skill level can create their own branch of this project, rework existing code, add new obstacles, create new levels,
+and add any other changes that they wish. Then, once finished, users can upload their work to GitHub and put their version of this project
+on their personal portfolios. This eliminates the extreme time commitment that comes with the industry and allow more users to improve their skills
+while also giving them something to put on their portfolio. Custom content should be fairly easy to implement, and so feel free to customize it to your will!
 
 ## How to Make a Level
 
-The process to create a custom level is very simple. It requires the Godot 4.6.2 game engine and GDscript knowledge for any
+The process to create a custom level is very simple. It requires the Godot 4.7.2 game engine and GDscript knowledge for any
 custom assets.
 
 ### Setup
@@ -45,11 +51,11 @@ of the Entities node.
 simply click on a tile, navigate to the "Inspector" tab on the right, and change the value "Initial Type" to whatever you want.
 
 Step #6: Once all elements have been placed into the scene, ensure all values in the Inspector tab have been set. At minimum, ensure that each tile
-has a set of coordinates corrisponding to its position on the screen (the higher 'x' is, the closer to the right of the screen it is. The higher 'y'
+has a set of coordinates corresponding to its position on the screen (the higher 'x' is, the closer to the right of the screen it is. The higher 'y'
 is, the closer to the bottom the tile is). Check the inspector for each element placed to ensure all properties are properly configured (more documentation
 provided below).
 
-Step #7: When you are done creating your level, open "game.gd" in the FileSystem. This should open up the script editor for the game.
+Step #7: When you are done creating your level, open "game.gd" in the File System. This should open up the script editor for the game.
 
 Step #8: Locate the "levels" variable near the top of the code. It should look something like this:
 ```
