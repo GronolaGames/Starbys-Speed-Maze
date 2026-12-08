@@ -23,7 +23,7 @@ custom assets.
 ### Setup
 Step #1: Download the source code for the project.
 
-Step #2: Open Godot 4.6.2 and click "Import".
+Step #2: Open Godot 4.7.2 and click "Import".
 
 Step #3: Locate the file "project.godot" and select it. This will allow you to access the project file itself.
 
@@ -92,6 +92,8 @@ level list show up first).
    - **Spike:** A tile that kills the player if they walk through it.
    - **Button:** Disables specified walls and spikes, using Button ID.
    - **End:** A tile that finishes the current stage and takes the player to the next one.
+   - **Portal:** A tile that teleports any entities that step onto it to it's defined portal exit. Changes colour based on its portal colour value.
+   - **Cracked Tile:** A tile which, upon the player stepping off of it, transforms into a spike tile.
 
 - **Button ID:** An identifier used to determine which tiles a button will affect. If a button is pressed, it will turn all tiles with the same
   Button ID into path tiles, including itself. Multiple tiles can use the same Button ID, allowing one button to control multiple other tiles.
