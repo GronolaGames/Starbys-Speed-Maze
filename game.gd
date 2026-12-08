@@ -78,7 +78,9 @@ func _ready() -> void:
 	for tile in tiles:
 		tile.curr_type = tile.initial_type
 		tile.sprite.texture = tile.textures[tile.curr_type]
-		if tile.curr_type == tile.Types.START:
+		if tile.curr_type == tile.Types.PORTAL:
+			tile.sprite.texture = tile.portal_textures[tile.portal_colour]
+		elif tile.curr_type == tile.Types.START:
 			player.global_position = tile.global_position
 			player.coords = tile.coords
 		
@@ -162,7 +164,8 @@ func move_player(direction: Vector2i) -> void:
 		for selected_tile in tiles:
 			if selected_tile.coords == player.coords \
 			&& selected_tile.curr_type != selected_tile.Types.WALL:
-				player.global_position = selected_tile.global_position
+				if selected_tile.curr_type != selected_tile.Types.PORTAL:
+					player.global_position = selected_tile.global_position
 				tile_found = true
 				if selected_tile.event != selected_tile.Events.NONE:
 					play_event_tile_event(selected_tile)
@@ -189,6 +192,9 @@ func move_player(direction: Vector2i) -> void:
 								show_win_screen(time_left)
 							else:
 								change_level()
+					selected_tile.Types.PORTAL:
+						player.coords = selected_tile.portal_exit.coords
+						player.global_position = selected_tile.portal_exit.global_position
 				break
 	if !tile_found:
 		player.coords -= direction
@@ -242,6 +248,8 @@ func kill_player() -> void:
 func update_tile_sprites() -> void:
 	for tile in tiles:
 		tile.sprite.texture = tile.textures[tile.curr_type]
+		if tile.curr_type == tile.Types.PORTAL:
+			tile.sprite.texture = tile.portal_textures[tile.portal_colour]
 
 # Disables a set of spikes when a button is pressed.
 func disable_spikes(button_id: int) -> void:
@@ -271,7 +279,9 @@ func change_level() -> void:
 			stopwatch.sprite.texture = stopwatch.textures[2]
 	for tile in tiles:
 		tile.curr_type = tile.initial_type
-		if tile.curr_type == tile.Types.START:
+		if tile.curr_type == tile.Types.PORTAL:
+			tile.sprite.texture = tile.portal_textures[tile.portal_colour]
+		elif tile.curr_type == tile.Types.START:
 			player.coords = tile.coords
 			player.global_position = tile.global_position
 	for bee in bees:
@@ -334,7 +344,11 @@ func move_bee(bee : Area2D) -> void:
 	
 	for tile in tiles:
 		if bee.coords == tile.coords && tile.curr_type != tile.Types.WALL:
-			bee.global_position = tile.global_position
+			if tile.curr_type == tile.Types.PORTAL:
+				bee.coords = tile.portal_exit.coords
+				bee.global_position = tile.portal_exit.global_position
+			else:
+				bee.global_position = tile.global_position
 			tile_found = true
 			break
 	

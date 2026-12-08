@@ -14,27 +14,33 @@ board_area = Vector2i(4, 1)
 [node name="Tiles" type="Node2D" parent="." unique_id=1670756469]
 
 [node name="Tile" parent="Tiles" unique_id=410204673 instance=ExtResource("2_ua5ty")]
-position = Vector2(465, 295)
+position = Vector2(465, 294)
 coords = Vector2i(1, 1)
 initial_type = 2
+portal_colour = 0
 
-[node name="Tile2" parent="Tiles" unique_id=1360536755 instance=ExtResource("2_ua5ty")]
+[node name="Tile2" parent="Tiles" unique_id=1360536755 node_paths=PackedStringArray("portal_exit") instance=ExtResource("2_ua5ty")]
 position = Vector2(529, 294)
 coords = Vector2i(2, 1)
+portal_colour = 0
+portal_exit = NodePath("../Tile3")
 
-[node name="Tile3" parent="Tiles" unique_id=1136905083 instance=ExtResource("2_ua5ty")]
+[node name="Tile3" parent="Tiles" unique_id=1136905083 node_paths=PackedStringArray("portal_exit") instance=ExtResource("2_ua5ty")]
 position = Vector2(593, 294)
 coords = Vector2i(3, 1)
+portal_colour = 0
+portal_exit = NodePath("../Tile2")
 
 [node name="Tile4" parent="Tiles" unique_id=1909122117 instance=ExtResource("2_ua5ty")]
 position = Vector2(657, 294)
 coords = Vector2i(4, 1)
 initial_type = 5
+portal_colour = 0
 
 [node name="Entities" type="Node2D" parent="." unique_id=781729888]
 
 [node name="Player" parent="Entities" unique_id=42957711 instance=ExtResource("3_61w3m")]
-position = Vector2(465, 295)
+position = Vector2(465, 294)
 
 [node name="Reset" type="Sprite2D" parent="Entities" unique_id=1272074470]
 position = Vector2(829, 293)
