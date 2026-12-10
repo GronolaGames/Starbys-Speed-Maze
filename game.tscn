@@ -18,8 +18,7 @@ layer = -1
 [node name="Background" parent="UI" index="1" unique_id=484153176]
 z_index = -15
 position = Vector2(577, 324)
-autoplay = "MAZE"
-frame_progress = 0.4944383
+autoplay = ""
 
 [node name="Level" parent="." unique_id=2110258308 instance=ExtResource("2_feb5d")]
 z_index = 19

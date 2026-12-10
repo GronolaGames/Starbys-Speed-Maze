@@ -1,5 +1,5 @@
 extends Node2D
-enum Backgrounds { MAZE, FIELD }
+enum Backgrounds { MAZE, FIELD, ARCADE }
 
 @onready var level : Node2D = $Level
 @onready var seconds_timer : Timer = $SecondsTimer
@@ -157,6 +157,8 @@ func _process(_delta: float) -> void:
 # Attempts to move the player in their desired direction.
 func move_player(direction: Vector2i) -> void:
 	var tile_found : bool = false
+	var prev_coords : Vector2i = player.coords
+	var prev_tile : Tile = get_tile(prev_coords)
 	player_moved = true
 	
 	player.coords += direction
@@ -176,6 +178,9 @@ func move_player(direction: Vector2i) -> void:
 				if selected_tile.curr_type != selected_tile.Types.PORTAL:
 					player.global_position = selected_tile.global_position
 				tile_found = true
+				if prev_tile and prev_tile.curr_type == prev_tile.Types.CRACKED:
+					prev_tile.curr_type = prev_tile.Types.SPIKE
+					update_tile_sprites()
 				if selected_tile.event != selected_tile.Events.NONE:
 					play_event_tile_event(selected_tile)
 				if !deaf_playthrough:
@@ -326,6 +331,8 @@ func change_level() -> void:
 			Backgrounds.MAZE:
 				change_background(Backgrounds.FIELD)
 			Backgrounds.FIELD:
+				change_background(Backgrounds.ARCADE)
+			Backgrounds.ARCADE:
 				change_background(Backgrounds.MAZE)
 	
 	if beat_game:
@@ -431,6 +438,9 @@ func change_background(selected_bg : Backgrounds) -> void:
 		Backgrounds.FIELD:
 			curr_bg = Backgrounds.FIELD
 			background.play("FIELD")
+		Backgrounds.ARCADE:
+			curr_bg = Backgrounds.ARCADE
+			background.play("ARCADE")
 
 # Plays events if the player lands on a tile with an event attached. 
 func play_event_tile_event(selected_tile : Area2D):
@@ -624,3 +634,11 @@ func hide_screens() -> void:
 	menu_showing = false
 	for screen in screens:
 		screen.queue_free()
+
+func get_tile(coords: Vector2i):
+	var selectedTile: Tile
+	for tile in tiles:
+		if tile.coords == coords:
+			selectedTile = tile
+			break
+	return selectedTile

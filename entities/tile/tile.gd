@@ -37,6 +37,8 @@ var curr_type : Types = Types.PATH
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
-		sprite.texture = textures[curr_type]
-		if initial_type == Types.PORTAL:
-			sprite.texture = portal_textures[portal_colour]
+		for index in Types.size():
+			if index == initial_type:
+				sprite.texture = textures[index]
+			if initial_type == Types.PORTAL:
+				sprite.texture = portal_textures[portal_colour]
