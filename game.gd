@@ -39,6 +39,7 @@ var deaf_playthrough : bool = false
 var madeline_mode_enabled : bool = false
 var jumpscare_happening : bool = false
 var got_good_ending : bool = false
+var lives_mode_enabled : bool = false
 var can_move : bool = true
 var beat_game : bool = false
 var held_direction : Vector2i = Vector2i.ZERO
@@ -69,7 +70,9 @@ var levels = [
 	load("res://levels/level17.tscn"),
 	load("res://levels/level18.tscn"),
 	load("res://levels/level19.tscn"),
-	load("res://levels/level20.tscn")
+	load("res://levels/level20.tscn"),
+	load("res://levels/level21.tscn"),
+	load("res://levels/level22.tscn"),
 ]
 
 const MADELINE_MOVE_TIME : float = 0.15
@@ -326,6 +329,9 @@ func change_level() -> void:
 	if displayed_level_name == 13:
 		level_name_label.text = "Moral Dilemna."
 	
+	if displayed_level_name == 21:
+		level_name_label.text = "LMAO just kidding :)"
+	
 	if displayed_level_name % 10 == 0:
 		match curr_bg:
 			Backgrounds.MAZE:
@@ -508,7 +514,7 @@ func play_event_tile_event(selected_tile : Area2D):
 
 # Resets the game and timer to their default values.
 func reset_game() -> void:
-	curr_level = 0
+	curr_level = 23
 	displayed_level_name = 0
 	time_left = 60
 	timer_label.text = str(time_left)

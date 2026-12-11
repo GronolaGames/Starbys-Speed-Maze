@@ -21,7 +21,6 @@ initial_type = 2
 [node name="Tile2" parent="Tiles" unique_id=1360536755 instance=ExtResource("2_ua5ty")]
 position = Vector2(529, 294)
 coords = Vector2i(2, 1)
-initial_type = 7
 
 [node name="Tile3" parent="Tiles" unique_id=1136905083 instance=ExtResource("2_ua5ty")]
 position = Vector2(593, 294)

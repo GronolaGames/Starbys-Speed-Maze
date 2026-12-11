@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://d1ojn46ch8uhi"]
+
+[ext_resource type="PackedScene" uid="uid://dypo7e4amohgi" path="res://entities/tile/tile.tscn" id="1_56a2u"]
+[ext_resource type="PackedScene" uid="uid://trdoy4akkvil" path="res://entities/player/player.tscn" id="1_dry6i"]
+[ext_resource type="Script" uid="uid://gd0ct64dr58w" path="res://level.gd" id="1_y3gke"]
+[ext_resource type="PackedScene" uid="uid://d287dx5lx1f5n" path="res://entities/moon_bee/moon_bee.tscn" id="3_t5ghp"]
+
+[node name="Level" type="Node2D" unique_id=1130714173]
+script = ExtResource("1_y3gke")
+board_area = Vector2i(13, 5)
+moon_bee_cooldown = 0.2
+
+[node name="Tiles" type="Node2D" parent="." unique_id=332712384]
+
+[node name="Tile" parent="Tiles" unique_id=410204673 instance=ExtResource("1_56a2u")]
+position = Vector2(231, 433)
+coords = Vector2i(1, 5)
+initial_type = 2
+
+[node name="Tile2" parent="Tiles" unique_id=627437891 instance=ExtResource("1_56a2u")]
+position = Vector2(295, 433)
+coords = Vector2i(2, 5)
+
+[node name="Tile9" parent="Tiles" unique_id=1582749168 node_paths=PackedStringArray("portal_exit") instance=ExtResource("1_56a2u")]
+position = Vector2(862, 433)
+coords = Vector2i(11, 5)
+initial_type = 6
+portal_colour = 1
+portal_exit = NodePath("../Tile6")
+
+[node name="Tile10" parent="Tiles" unique_id=688284615 instance=ExtResource("1_56a2u")]
+position = Vector2(926, 433)
+coords = Vector2i(12, 5)
+
+[node name="Tile11" parent="Tiles" unique_id=1092915058 instance=ExtResource("1_56a2u")]
+position = Vector2(990, 433)
+coords = Vector2i(13, 5)
+initial_type = 5
+
+[node name="Tile4" parent="Tiles" unique_id=28050991 node_paths=PackedStringArray("portal_exit") instance=ExtResource("1_56a2u")]
+position = Vector2(483, 225)
+coords = Vector2i(5, 2)
+initial_type = 6
+portal_colour = 3
+portal_exit = NodePath("../Tile3")
+
+[node name="Tile5" parent="Tiles" unique_id=675211478 instance=ExtResource("1_56a2u")]
+position = Vector2(547, 225)
+coords = Vector2i(6, 2)
+
+[node name="Tile6" parent="Tiles" unique_id=1020047388 node_paths=PackedStringArray("portal_exit") instance=ExtResource("1_56a2u")]
+position = Vector2(739, 225)
+coords = Vector2i(9, 2)
+initial_type = 6
+portal_colour = 1
+portal_exit = NodePath("../Tile9")
+
+[node name="Tile7" parent="Tiles" unique_id=1585926115 instance=ExtResource("1_56a2u")]
+position = Vector2(675, 225)
+coords = Vector2i(8, 2)
+
+[node name="Tile8" parent="Tiles" unique_id=1646261419 instance=ExtResource("1_56a2u")]
+position = Vector2(611, 225)
+coords = Vector2i(7, 2)
+
+[node name="Tile13" parent="Tiles" unique_id=1461350914 instance=ExtResource("1_56a2u")]
+position = Vector2(611, 161)
+coords = Vector2i(7, 1)
+
+[node name="Tile12" parent="Tiles" unique_id=361494824 instance=ExtResource("1_56a2u")]
+position = Vector2(611, 289)
+coords = Vector2i(7, 3)
+
+[node name="Tile3" parent="Tiles" unique_id=1423266586 node_paths=PackedStringArray("portal_exit") instance=ExtResource("1_56a2u")]
+position = Vector2(359, 433)
+coords = Vector2i(3, 5)
+initial_type = 6
+portal_colour = 3
+portal_exit = NodePath("../Tile4")
+
+[node name="Entities" type="Node2D" parent="." unique_id=1882966631]
+
+[node name="Player" parent="Entities" unique_id=42957711 groups=["Player"] instance=ExtResource("1_dry6i")]
+position = Vector2(231, 433)
+
+[node name="MoonBee" parent="Entities" unique_id=1468304318 instance=ExtResource("3_t5ghp")]
+position = Vector2(611, 161)
+initial_coords = Vector2i(7, 1)
+initial_facing = 3
