@@ -15,15 +15,7 @@ script = ExtResource("1_e2o6t")
 [node name="UI" parent="." unique_id=1992526457 instance=ExtResource("3_feb5d")]
 layer = -1
 
-[node name="Button" type="Button" parent="UI" unique_id=317476558]
-z_index = 5
-offset_left = 117.0
-offset_top = 471.0
-offset_right = 299.0
-offset_bottom = 559.0
-text = "Start"
-
-[node name="Background" parent="UI" index="2" unique_id=484153176]
+[node name="Background" parent="UI" index="1" unique_id=484153176]
 z_index = -15
 position = Vector2(577, 324)
 autoplay = ""

@@ -514,7 +514,7 @@ func play_event_tile_event(selected_tile : Area2D):
 
 # Resets the game and timer to their default values.
 func reset_game() -> void:
-	curr_level = 23
+	curr_level = 0
 	displayed_level_name = 0
 	time_left = 60
 	timer_label.text = str(time_left)
